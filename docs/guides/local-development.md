@@ -87,7 +87,20 @@ cd udbx-copilot
 npm install
 npm run typecheck
 npm test
+npm run build
 ```
+
+#### `udbx4go-viewer`
+
+```bash
+cd udbx4go/cmd/udbx4go-viewer
+go test ./...
+cd frontend
+npm install
+npm test -- --run
+```
+
+若 viewer 前端尚未配置自动化测试，至少按 `udbx4go/cmd/udbx4go-viewer/README.md` 记录手工验证步骤，并在工具稳定化任务中补齐测试框架。
 
 ### 跨项目改动
 
@@ -119,4 +132,5 @@ npm test
 - 先改 SDK、后补规范。
 - 只为样本通过而硬编码。
 - 修改公开 API 但不更新文档。
-
+- converter 默认覆盖输入文件。
+- validator 绕过 SDK 直接维护系统表解析规则。

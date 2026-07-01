@@ -19,7 +19,7 @@
 | `FieldType` 14 种 | ✅ | ✅ | ✅ | ✅ | 需持续同步 |
 | 错误分类 | ✅ | ✅ | ✅ | ✅ | Go 报告显示错误体系完整 |
 | 合规夹具 | ✅ | N/A | N/A | N/A | 已包含 Golden GAIA Bytes、Golden GeoText Bytes、`compliance.udbx`、manifest、三端 roundtrip 夹具和首批 T3 source-derived 夹具 |
-| 跨语言 roundtrip | ✅ | ✅ | ✅ | ✅ | Java、TypeScript、Go 三端已接入同一合规矩阵 |
+| 跨语言 roundtrip | ✅ | ✅ | ✅ | ✅ | Java、TypeScript、Go 三端已接入同一合规矩阵；M4 六个有向读写组合已在 `udbx4spec/compliance/roundtrip-matrix.md` 明确记录 |
 
 ## DatasetKind 支持
 
@@ -101,6 +101,7 @@
 1. Text / GeoText 三端最小合规闭环已完成，下一阶段重点是扩大真实 SuperMap 主流 UDBX 样本覆盖。
 2. `udbx4spec` 合规夹具分层和 manifest 校验已标准化，首批 T3 `stable` source-derived 夹具已接入；仍需按 T3 准入规则扩展更多真实样本、异常样本与复杂文本/CAD 几何夹具。
 3. `SmDatasetType=4/203/204/205` 已按白皮书和 `SampleData.udbx` 形成支持边界决策，见 [数据集类型支持边界决策](./dataset-type-boundary-decisions.md)。
-4. `udbx4go-viewer` 需要补齐真实样本打开、分页展示和错误状态验证。
-5. `udbx-copilot` 需要明确无 LLM 或远程 planner 不可用时的降级行为。
-6. 发布门禁需要继续收敛为稳定、可重复、面向外部贡献者的标准流程。
+4. M4 最小跨语言一致性已完成；新增复杂 Text/CAD、Network、Model 或新 T3 stable 夹具时必须同步扩展 roundtrip 矩阵。
+5. `udbx4go-viewer` 需要补齐真实样本打开、分页展示和错误状态验证。
+6. `udbx-copilot` 需要明确无 LLM 或远程 planner 不可用时的降级行为，并把 inspect-first 流程作为稳定降级路径。
+7. validator / converter 尚未实现，必须先定义基于 SDK 的边界、输入输出和验收门禁。

@@ -67,8 +67,17 @@
 - 是否只读。
 - 是否会修改输入文件。
 - 已知不支持的数据集类型。
+- 本地验证命令和测试结果。
+- 对真实样本或合规夹具的覆盖范围。
 
 工具不得早于依赖 SDK 的关键能力稳定发布。
+
+viewer、copilot、validator、converter 的发布边界：
+
+- viewer：默认只读，发布前必须验证打开文件、列出数据集、分页查看、错误状态和关闭文件。
+- copilot：默认本地 heuristic planner 可用；远程 planner 不可用时必须有清晰错误和 inspect-first fallback。
+- validator：默认只读，输出报告，不修改输入文件。
+- converter：v1 优先只读导出；任何写操作必须显式指定输出路径，默认不覆盖已有文件。
 
 ## 回滚
 
