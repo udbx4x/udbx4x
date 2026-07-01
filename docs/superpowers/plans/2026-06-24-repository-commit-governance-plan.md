@@ -142,7 +142,7 @@ udbx4x
 - Read: `/Users/zhangyuting/github/udbx4x/udbx4ts`
 - Read: `/Users/zhangyuting/github/udbx4x/udbx4go`
 
-- [ ] **Step 1: 记录根目录和子仓库 Git 归属**
+- [x] **Step 1: 记录根目录和子仓库 Git 归属**
 
 Run:
 
@@ -162,7 +162,7 @@ Expected:
 ./udbx4ts/.git
 ```
 
-- [ ] **Step 2: 记录每个子仓库分支和远端**
+- [x] **Step 2: 记录每个子仓库分支和远端**
 
 Run:
 
@@ -201,7 +201,7 @@ origin  https://github.com/udbx4x/udbx4go.git (fetch)
 origin  https://github.com/udbx4x/udbx4go.git (push)
 ```
 
-- [ ] **Step 3: 记录完整工作区变更摘要**
+- [x] **Step 3: 记录完整工作区变更摘要**
 
 Run:
 
@@ -215,7 +215,7 @@ done
 
 Expected: 输出四个子仓库的修改、删除和新增文件清单，命令退出码为 `0`。
 
-- [ ] **Step 4: 建立人工审查基线文件**
+- [x] **Step 4: 建立人工审查基线文件**
 
 Run:
 
@@ -230,7 +230,7 @@ done
 
 Expected: `/private/tmp/udbx4x-commit-snapshots/` 下生成 8 个文本文件，命令退出码为 `0`。
 
-- [ ] **Step 5: 本任务不提交**
+- [x] **Step 5: 本任务不提交**
 
 Run:
 
@@ -254,7 +254,7 @@ Expected: 仍然能看到未提交变更；本任务只做快照，不改变 Git
 - Modify: `/Users/zhangyuting/github/udbx4x/udbx4go/README.md`
 - Modify: `/Users/zhangyuting/github/udbx4x/udbx4go/README.zh.md`
 
-- [ ] **Step 1: 查看本提交候选文件 diff**
+- [x] **Step 1: 查看本提交候选文件 diff**
 
 Run:
 
@@ -265,7 +265,7 @@ git diff -- udbx.go public_api_test.go API.md API.zh.md README.md README.zh.md
 
 Expected: diff 只包含公开 `FeatureChanges` 类型、公开 API 测试、README/API 文档对齐内容。
 
-- [ ] **Step 2: 运行公开 API 定向测试**
+- [x] **Step 2: 运行公开 API 定向测试**
 
 Run:
 
@@ -280,7 +280,7 @@ Expected:
 ok  	github.com/udbx4x/udbx4go	...
 ```
 
-- [ ] **Step 3: 运行 Go 全量测试**
+- [x] **Step 3: 运行 Go 全量测试**
 
 Run:
 
@@ -291,7 +291,7 @@ GOCACHE=/private/tmp/udbx4go-gocache go test ./...
 
 Expected: 所有包测试通过，命令退出码为 `0`。
 
-- [ ] **Step 4: 运行 stable T3 合规测试**
+- [x] **Step 4: 运行 stable T3 合规测试**
 
 Run:
 
@@ -302,7 +302,7 @@ GOCACHE=/private/tmp/udbx4go-gocache make test-stable-t3
 
 Expected: stable T3 相关测试通过，命令退出码为 `0`。
 
-- [ ] **Step 5: 精确暂存候选文件**
+- [x] **Step 5: 精确暂存候选文件**
 
 Run:
 
@@ -314,7 +314,7 @@ git diff --cached --stat
 
 Expected: 暂存区只包含 6 个候选文件。
 
-- [ ] **Step 6: 提交小闭环**
+- [x] **Step 6: 提交小闭环**
 
 Run:
 
@@ -325,7 +325,7 @@ git commit -m "fix: expose FeatureChanges in public API"
 
 Expected: 生成一个新提交，提交信息为 `fix: expose FeatureChanges in public API`。
 
-- [ ] **Step 7: 确认剩余变更未被误提交**
+- [x] **Step 7: 确认剩余变更未被误提交**
 
 Run:
 
@@ -350,7 +350,7 @@ Expected: `datasource.go`、`internal/codec/`、`internal/dataset/`、性能测�
 - Modify/Create: `/Users/zhangyuting/github/udbx4x/udbx4spec/reference/`
 - Modify/Create: `/Users/zhangyuting/github/udbx4x/udbx4spec/tools/`
 
-- [ ] **Step 1: 查看规范文档 diff**
+- [x] **Step 1: 查看规范文档 diff**
 
 Run:
 
@@ -361,7 +361,7 @@ git diff -- README.md docs/01-naming-conventions.md docs/02-geometry-model.md do
 
 Expected: diff 聚焦命名、几何模型、数据集分类、语言映射、GeoText 布局、公开 API 稳定面。
 
-- [ ] **Step 2: 暂存并提交规范文档**
+- [x] **Step 2: 暂存并提交规范文档**
 
 Run:
 
@@ -374,7 +374,7 @@ git commit -m "docs: define geotext and stable API surface"
 
 Expected: 生成一个规范文档提交。
 
-- [ ] **Step 3: 查看合规夹具资产 diff**
+- [x] **Step 3: 查看合规夹具资产 diff**
 
 Run:
 
@@ -386,7 +386,7 @@ git diff -- compliance/README.md compliance/golden-gaia-bytes/README.md complian
 
 Expected: 输出合规夹具说明、golden bytes、T3 准入、roundtrip 矩阵等变更。
 
-- [ ] **Step 4: 暂存并提交合规夹具资产**
+- [x] **Step 4: 暂存并提交合规夹具资产**
 
 Run:
 
@@ -399,7 +399,7 @@ git commit -m "test: add stable compliance fixtures"
 
 Expected: 生成一个合规夹具提交，暂存区包含 `.udbx` 夹具、manifest、golden bytes、roundtrip 资产和说明文档。
 
-- [ ] **Step 5: 查看参考定义 diff**
+- [x] **Step 5: 查看参考定义 diff**
 
 Run:
 
@@ -411,7 +411,7 @@ git diff -- reference/java reference/json-schema reference/typescript
 
 Expected: 输出 Java 参考接口、JSON Schema、TypeScript 定义对公开 API、GeoText、TextFeature 的对齐变更。
 
-- [ ] **Step 6: 暂存并提交参考定义**
+- [x] **Step 6: 暂存并提交参考定义**
 
 Run:
 
@@ -424,7 +424,7 @@ git commit -m "refactor: align reference APIs with stable surface"
 
 Expected: 生成一个参考定义提交。
 
-- [ ] **Step 7: 查看并提交工具目录**
+- [x] **Step 7: 查看并提交工具目录**
 
 Run:
 
@@ -438,7 +438,7 @@ git commit -m "chore: add compliance fixture tools"
 
 Expected: 生成一个工具提交；如果 `tools/` 无可提交文件，`git diff --cached --stat` 为空，此步骤停止并不创建空提交。
 
-- [ ] **Step 8: 确认 `udbx4spec` 剩余状态**
+- [x] **Step 8: 确认 `udbx4spec` 剩余状态**
 
 Run:
 
@@ -465,7 +465,7 @@ Expected: 只剩 `.DS_Store` 等不应提交的忽略文件，或输出为空。
 - Delete: `/Users/zhangyuting/github/udbx4x/udbx4j/docs/juejin-announcement-v1.md`
 - Delete: `/Users/zhangyuting/github/udbx4x/udbx4j/docs/v2ex-announcement-v1.md`
 
-- [ ] **Step 1: 运行 Java 核心测试**
+- [x] **Step 1: 运行 Java 核心测试**
 
 Run:
 
@@ -476,7 +476,7 @@ make test
 
 Expected: Maven/JUnit 测试通过，命令退出码为 `0`。
 
-- [ ] **Step 2: 运行 Java stable T3 合规测试**
+- [x] **Step 2: 运行 Java stable T3 合规测试**
 
 Run:
 
@@ -487,7 +487,7 @@ make test-stable-t3
 
 Expected: stable T3 合规测试通过，命令退出码为 `0`。
 
-- [ ] **Step 3: 查看 SDK 实现 diff**
+- [x] **Step 3: 查看 SDK 实现 diff**
 
 Run:
 
@@ -498,7 +498,7 @@ git diff -- src/main/java/com/supermap/udbx
 
 Expected: diff 聚焦 Dataset 语义、Text/CAD/3D、系统表读取、公开 API 行为。
 
-- [ ] **Step 4: 暂存并提交 SDK 实现**
+- [x] **Step 4: 暂存并提交 SDK 实现**
 
 Run:
 
@@ -511,7 +511,7 @@ git commit -m "feat: align SDK implementation with stable compliance surface"
 
 Expected: 生成 Java SDK 实现提交。
 
-- [ ] **Step 5: 查看测试 diff**
+- [x] **Step 5: 查看测试 diff**
 
 Run:
 
@@ -523,7 +523,7 @@ git diff -- src/test/java/com/supermap/udbx
 
 Expected: diff 聚焦规范测试、合规数据库读写、真实样本读取、JMH 基线。
 
-- [ ] **Step 6: 暂存并提交测试**
+- [x] **Step 6: 暂存并提交测试**
 
 Run:
 
@@ -536,7 +536,7 @@ git commit -m "test: add stable compliance and real sample coverage"
 
 Expected: 生成 Java 测试提交。
 
-- [ ] **Step 7: 查看文档和治理 diff**
+- [x] **Step 7: 查看文档和治理 diff**
 
 Run:
 
@@ -548,7 +548,7 @@ git status --short .github docs
 
 Expected: diff 聚焦文档入口、Agent 规则、性能摘要、CI 配置和无用宣传文档删除。
 
-- [ ] **Step 8: 暂存并提交文档和治理**
+- [x] **Step 8: 暂存并提交文档和治理**
 
 Run:
 
@@ -561,7 +561,7 @@ git commit -m "docs: align Java project governance and performance notes"
 
 Expected: 生成 Java 文档治理提交，两个已删除宣传文档进入提交。
 
-- [ ] **Step 9: 提交后复跑 Java 测试**
+- [x] **Step 9: 提交后复跑 Java 测试**
 
 Run:
 
@@ -588,7 +588,7 @@ Expected: 两个命令均退出码为 `0`。
 - Modify: `/Users/zhangyuting/github/udbx4x/udbx4ts/CLAUDE.md`
 - Create: `/Users/zhangyuting/github/udbx4x/udbx4ts/.github/workflows/performance-baseline.yml`
 
-- [ ] **Step 1: 运行 TypeScript 类型检查**
+- [x] **Step 1: 运行 TypeScript 类型检查**
 
 Run:
 
@@ -599,7 +599,7 @@ npm run typecheck
 
 Expected: TypeScript 类型检查通过，命令退出码为 `0`。
 
-- [ ] **Step 2: 运行 TypeScript 单元测试和集成测试**
+- [x] **Step 2: 运行 TypeScript 单元测试和集成测试**
 
 Run:
 
@@ -610,7 +610,7 @@ npm test
 
 Expected: Vitest 测试通过，命令退出码为 `0`。
 
-- [ ] **Step 3: 运行浏览器测试**
+- [x] **Step 3: 运行浏览器测试**
 
 Run:
 
@@ -621,7 +621,7 @@ npm run test:browser
 
 Expected: 浏览器运行时测试通过，命令退出码为 `0`。
 
-- [ ] **Step 4: 查看核心实现 diff**
+- [x] **Step 4: 查看核心实现 diff**
 
 Run:
 
@@ -632,7 +632,7 @@ git diff -- src/core src/index.ts
 
 Expected: diff 聚焦核心 Dataset、DataSource、GAIA、CAD、GeoText、公开导出和二进制工具。
 
-- [ ] **Step 5: 暂存并提交核心实现**
+- [x] **Step 5: 暂存并提交核心实现**
 
 Run:
 
@@ -645,7 +645,7 @@ git commit -m "feat: align core SDK with stable compliance surface"
 
 Expected: 生成 TypeScript 核心实现提交。
 
-- [ ] **Step 6: 查看浏览器运行时 diff**
+- [x] **Step 6: 查看浏览器运行时 diff**
 
 Run:
 
@@ -656,7 +656,7 @@ git diff -- src/runtime-browser
 
 Expected: diff 聚焦浏览器 DatasetClient、UdbxClient、Worker runtime 对公开 API 的对齐。
 
-- [ ] **Step 7: 暂存并提交浏览器运行时**
+- [x] **Step 7: 暂存并提交浏览器运行时**
 
 Run:
 
@@ -669,7 +669,7 @@ git commit -m "feat: align browser runtime with stable dataset API"
 
 Expected: 生成浏览器运行时提交。
 
-- [ ] **Step 8: 查看并提交测试**
+- [x] **Step 8: 查看并提交测试**
 
 Run:
 
@@ -684,7 +684,7 @@ git commit -m "test: add stable compliance and real sample coverage"
 
 Expected: 生成 TypeScript 测试提交。
 
-- [ ] **Step 9: 查看并提交脚本和性能 CI 配置**
+- [x] **Step 9: 查看并提交脚本和性能 CI 配置**
 
 Run:
 
@@ -699,7 +699,7 @@ git commit -m "chore: add TypeScript performance baseline tooling"
 
 Expected: 生成脚本和性能基线配置提交。
 
-- [ ] **Step 10: 查看并提交文档治理**
+- [x] **Step 10: 查看并提交文档治理**
 
 Run:
 
@@ -713,7 +713,7 @@ git commit -m "docs: align TypeScript public API and compliance docs"
 
 Expected: 生成 TypeScript 文档治理提交。
 
-- [ ] **Step 11: 提交后复跑 TypeScript 验证**
+- [x] **Step 11: 提交后复跑 TypeScript 验证**
 
 Run:
 
@@ -745,7 +745,7 @@ Expected: 三个命令均退出码为 `0`。
 - Delete: `/Users/zhangyuting/github/udbx4x/udbx4go/viewer/README.md`
 - Delete: `/Users/zhangyuting/github/udbx4x/udbx4go/viewer/TechSpec.md`
 
-- [ ] **Step 1: 运行 Go 全量测试**
+- [x] **Step 1: 运行 Go 全量测试**
 
 Run:
 
@@ -756,7 +756,7 @@ GOCACHE=/private/tmp/udbx4go-gocache go test ./...
 
 Expected: 所有 Go 包测试通过，命令退出码为 `0`。
 
-- [ ] **Step 2: 运行 race 测试**
+- [x] **Step 2: 运行 race 测试**
 
 Run:
 
@@ -767,7 +767,7 @@ GOCACHE=/private/tmp/udbx4go-gocache go test -race ./...
 
 Expected: race 测试通过，命令退出码为 `0`。
 
-- [ ] **Step 3: 运行 stable T3 合规测试**
+- [x] **Step 3: 运行 stable T3 合规测试**
 
 Run:
 
@@ -778,7 +778,7 @@ GOCACHE=/private/tmp/udbx4go-gocache make test-stable-t3
 
 Expected: stable T3 合规测试通过，命令退出码为 `0`。
 
-- [ ] **Step 4: 查看并提交 codec 实现**
+- [x] **Step 4: 查看并提交 codec 实现**
 
 Run:
 
@@ -792,7 +792,7 @@ git commit -m "feat: add CAD and GeoText codecs"
 
 Expected: 生成 codec 和几何类型提交。
 
-- [ ] **Step 5: 查看并提交 dataset 实现**
+- [x] **Step 5: 查看并提交 dataset 实现**
 
 Run:
 
@@ -806,7 +806,7 @@ git commit -m "feat: align dataset semantics with stable API"
 
 Expected: 生成 dataset 语义提交。
 
-- [ ] **Step 6: 查看并提交合规、真实样本和性能测试**
+- [x] **Step 6: 查看并提交合规、真实样本和性能测试**
 
 Run:
 
@@ -821,7 +821,7 @@ git commit -m "test: add stable compliance and real sample coverage"
 
 Expected: 生成 Go 测试提交。
 
-- [ ] **Step 7: 查看并提交 roundtrip 工具**
+- [x] **Step 7: 查看并提交 roundtrip 工具**
 
 Run:
 
@@ -835,7 +835,7 @@ git commit -m "chore: add Go roundtrip fixture generator"
 
 Expected: 生成 roundtrip 夹具生成工具提交。
 
-- [ ] **Step 8: 查看并提交文档治理和 viewer 文档迁移**
+- [x] **Step 8: 查看并提交文档治理和 viewer 文档迁移**
 
 Run:
 
@@ -849,7 +849,7 @@ git commit -m "docs: align Go governance and performance notes"
 
 Expected: 生成 Go 文档治理提交，旧 `viewer/` 文档删除进入提交。
 
-- [ ] **Step 9: 提交后复跑 Go 验证**
+- [x] **Step 9: 提交后复跑 Go 验证**
 
 Run:
 
@@ -888,7 +888,7 @@ Expected: 两个命令均退出码为 `0`。
 - Exclude: `/Users/zhangyuting/github/udbx4x/config.json`
 - Exclude: `/Users/zhangyuting/github/udbx4x/jmh结果.txt`
 
-- [ ] **Step 1: 创建根 `.gitignore`**
+- [x] **Step 1: 创建根 `.gitignore`**
 
 Create `/Users/zhangyuting/github/udbx4x/.gitignore` with:
 
@@ -924,7 +924,7 @@ udbx-copilot/node_modules/
 udbx-copilot/dist/
 ```
 
-- [ ] **Step 2: 初始化根仓库**
+- [x] **Step 2: 初始化根仓库**
 
 Run:
 
@@ -936,7 +936,7 @@ git status --short
 
 Expected: 根目录生成 `.git/`，`git status --short` 显示根文档、`docs/`、`data/SampleData.udbx`、白皮书和 `.gitignore` 为未跟踪文件，不显示四个子仓库内部文件。
 
-- [ ] **Step 3: 提交根治理入口**
+- [x] **Step 3: 提交根治理入口**
 
 Run:
 
@@ -949,7 +949,7 @@ git commit -m "docs: add udbx4x governance entrypoints"
 
 Expected: 生成根治理入口提交。
 
-- [ ] **Step 4: 提交跨项目文档**
+- [x] **Step 4: 提交跨项目文档**
 
 Run:
 
@@ -962,7 +962,7 @@ git commit -m "docs: add cross-project architecture and standards"
 
 Expected: 生成跨项目文档提交。
 
-- [ ] **Step 5: 提交可公开样本和白皮书**
+- [x] **Step 5: 提交可公开样本和白皮书**
 
 Run:
 
@@ -975,7 +975,7 @@ git commit -m "docs: add public sample and whitepaper assets"
 
 Expected: 生成样本和白皮书资产提交，不包含 `data/henan.udbx`。
 
-- [ ] **Step 6: 设置根仓库远端**
+- [x] **Step 6: 设置根仓库远端**
 
 Run:
 
@@ -992,7 +992,7 @@ origin  https://github.com/udbx4x/udbx4x.git (fetch)
 origin  https://github.com/udbx4x/udbx4x.git (push)
 ```
 
-- [ ] **Step 7: 推送根仓库**
+- [x] **Step 7: 推送根仓库**
 
 Run:
 
@@ -1011,7 +1011,7 @@ Expected: GitHub 上出现 `udbx4x/udbx4x` 根治理仓库，`main` 分支跟踪
 - Read: `/Users/zhangyuting/github/udbx4x/udbx-copilot/src/`
 - Read: `/Users/zhangyuting/github/udbx4x/udbx-copilot/tests/`
 
-- [ ] **Step 1: 检查工具目录状态**
+- [x] **Step 1: 检查工具目录状态**
 
 Run:
 
@@ -1029,7 +1029,7 @@ not a git repo
 
 and a list of CLI source, test, and package files.
 
-- [ ] **Step 2: 决策工具仓库路径**
+- [x] **Step 2: 决策工具仓库路径**
 
 Decision:
 
@@ -1039,7 +1039,7 @@ Decision:
 原因是工具层存在独立 npm 依赖、dist、fixtures、测试和发布节奏。
 ```
 
-- [ ] **Step 3: 在根 `.gitignore` 中保持工具构建产物排除**
+- [x] **Step 3: 在根 `.gitignore` 中保持工具构建产物排除**
 
 Verify `/Users/zhangyuting/github/udbx4x/.gitignore` contains:
 
@@ -1058,7 +1058,7 @@ Expected: 根仓库不会误提交工具层依赖和构建产物。
 - Read: `/Users/zhangyuting/github/udbx4x/udbx4ts/.git/config`
 - Read: `/Users/zhangyuting/github/udbx4x/udbx4go/.git/config`
 
-- [ ] **Step 1: 检查所有远端**
+- [x] **Step 1: 检查所有远端**
 
 Run:
 
@@ -1072,7 +1072,7 @@ done
 
 Expected: `udbx4spec`、`udbx4j`、`udbx4go` 使用 `github.com/udbx4x/*`；`udbx4ts` 同时存在个人远端和组织远端。
 
-- [ ] **Step 2: 将 `udbx4ts` 默认 push 远端对齐到组织仓库**
+- [x] **Step 2: 将 `udbx4ts` 默认 push 远端对齐到组织仓库**
 
 Run:
 
@@ -1090,7 +1090,7 @@ origin  https://github.com/udbx4x/udbx4ts.git (fetch)
 origin  https://github.com/udbx4x/udbx4ts.git (push)
 ```
 
-- [ ] **Step 3: 推送各子仓库当前分支**
+- [x] **Step 3: 推送各子仓库当前分支**
 
 Run:
 
@@ -1111,7 +1111,7 @@ Expected: 四个远端仓库 `main` 分支包含本轮提交。
 - Modify: `/Users/zhangyuting/github/udbx4x/docs/guides/release-workflow.md`
 - Modify: `/Users/zhangyuting/github/udbx4x/docs/guides/local-development.md`
 
-- [ ] **Step 1: 在 `AGENTS.md` 增加提交治理摘要**
+- [x] **Step 1: 在 `AGENTS.md` 增加提交治理摘要**
 
 Add this section to `/Users/zhangyuting/github/udbx4x/AGENTS.md` under `开发基础约定`:
 
@@ -1125,7 +1125,7 @@ Add this section to `/Users/zhangyuting/github/udbx4x/AGENTS.md` under `开发�
 - 样本文件提交前必须确认来源、授权、公开范围和校验方式。
 ```
 
-- [ ] **Step 2: 更新发布流程文档**
+- [x] **Step 2: 更新发布流程文档**
 
 Add this section to `/Users/zhangyuting/github/udbx4x/docs/guides/release-workflow.md`:
 
@@ -1143,7 +1143,7 @@ Add this section to `/Users/zhangyuting/github/udbx4x/docs/guides/release-workfl
 任一 SDK 未通过本地验证时，不推进对应语言发布。
 ```
 
-- [ ] **Step 3: 更新本地开发文档**
+- [x] **Step 3: 更新本地开发文档**
 
 Add this section to `/Users/zhangyuting/github/udbx4x/docs/guides/local-development.md`:
 
@@ -1183,7 +1183,7 @@ GOCACHE=/private/tmp/udbx4go-gocache make test-stable-t3
 ```
 ````
 
-- [ ] **Step 4: 提交根流程文档更新**
+- [x] **Step 4: 提交根流程文档更新**
 
 Run:
 
@@ -1205,7 +1205,7 @@ Expected: 根仓库生成提交流程文档更新提交。
 - Read: `/Users/zhangyuting/github/udbx4x/udbx4ts`
 - Read: `/Users/zhangyuting/github/udbx4x/udbx4go`
 
-- [ ] **Step 1: 检查所有仓库状态**
+- [x] **Step 1: 检查所有仓库状态**
 
 Run:
 
@@ -1221,7 +1221,7 @@ done
 
 Expected: 根仓库和四个子仓库没有未提交的业务变更；可能出现 `.DS_Store`、本地缓存、构建产物等已忽略文件。
 
-- [ ] **Step 2: 检查最近提交**
+- [x] **Step 2: 检查最近提交**
 
 Run:
 
@@ -1237,7 +1237,7 @@ done
 
 Expected: 能看到本计划中定义的语义化提交。
 
-- [ ] **Step 3: 记录最终验证结果**
+- [x] **Step 3: 记录最终验证结果**
 
 Create a final note in `/Users/zhangyuting/github/udbx4x/docs/superpowers/plans/2026-06-24-repository-commit-governance-plan.md` under this heading:
 
@@ -1255,7 +1255,7 @@ Create a final note in `/Users/zhangyuting/github/udbx4x/docs/superpowers/plans/
 
 Expected: 文档保留本次提交治理执行结果，便于后续审计。
 
-- [ ] **Step 4: 提交计划执行记录**
+- [x] **Step 4: 提交计划执行记录**
 
 Run:
 
@@ -1305,11 +1305,12 @@ Expected: 根仓库生成计划执行记录提交。
 
 ## 执行结果记录
 
-- 根仓库提交状态：未完成。已创建 `/Users/zhangyuting/github/udbx4x/.gitignore`，但根目录 `git init` 在 sandbox 下返回 `Operation not permitted`；提升权限重试被外部审批服务拒绝，错误码为 `SETTLEMENT_PRICING_NOT_FOUND`。
-- `udbx4spec` 提交状态：已完成本地提交，当前 `main` 分支相对 `origin/main` ahead 4。新增提交为 `2c284a6 docs: define geotext and stable API surface`、`11ea7dd test: add stable compliance fixtures`、`3f0f271 refactor: align reference APIs with stable surface`、`1087ea2 chore: add compliance fixture tools`。
-- `udbx4j` 提交状态：已完成本地提交，当前 `main` 分支相对 `origin/main` ahead 3。新增提交为 `a90493c feat: align SDK implementation with stable compliance surface`、`9b3a7e2 test: add stable compliance and real sample coverage`、`3ca9183 docs: align Java project governance and performance notes`。
-- `udbx4ts` 提交状态：已完成本地提交，并从 `gitbutler/workspace` 切到普通分支 `commit-governance/udbx4ts-stable-surface`。已将默认 `origin` 调整为 `https://github.com/udbx4x/udbx4ts.git`。新增提交为 `6686590 feat: align core SDK with stable compliance surface`、`ffcec04 feat: align browser runtime with stable dataset API`、`6d85741 test: add stable compliance and real sample coverage`、`b0a410f chore: add TypeScript performance baseline tooling`、`cf754da docs: align TypeScript public API and compliance docs`。
-- `udbx4go` 提交状态：已完成本地提交，并从 `gitbutler/workspace` 切到普通分支 `commit-governance/udbx4go-public-api`。新增提交为 `3ec20b7 fix: expose stable public API types`、`76b5fec feat: add CAD and GeoText codecs`、`e419f8d feat: align dataset semantics with stable API`、`4eb14b8 test: add stable compliance and real sample coverage`、`1e7f6a0 chore: add Go roundtrip fixture generator`、`52188ed docs: align Go governance and performance notes`。
-- 未提交但保留的本地文件：根目录 `.gitignore` 和根目录治理文档仍未进入根 Git 仓库，因为根仓库尚未初始化；`udbx-copilot` 仍不是 Git 仓库；`data/henan.udbx` 仍按待定授权处理，不纳入提交计划。
-- 验证命令结果：`udbx4j make test` 通过，`udbx4j make test-stable-t3` 通过；`udbx4ts npm run typecheck`、`npm test`、`npm run test:browser` 均通过；`udbx4go go test ./...`、`go test -race ./...`、`make test-stable-t3` 均通过。`go test -race` 出现 macOS linker warning，但命令退出码为 0。
-- 未执行或失败的外部操作：根目录 `git init` 需要提升权限但审批服务不可用；`git push origin main` 推送 `udbx4spec` 时同样被审批服务拒绝，错误码为 `SETTLEMENT_PRICING_NOT_FOUND`。因此远端推送和根 meta 仓库提交尚未完成。
+- 当前状态：已完成。早期记录中的根仓库初始化和推送阻塞已经被后续操作解除；本段记录的是治理计划执行完成后的复核事实。
+- 根仓库提交状态：`/Users/zhangyuting/github/udbx4x` 已初始化为 meta 仓库，复核时 `main` 与 `origin/main` 同步；最近提交包括 `1306042 docs: mark release tags ready`、`a017fd0 docs: update udbx4go release readiness`、`1f3b9ba docs: update udbx4ts release readiness`、`e5100cd docs: mark udbx4j release gate ready`、`4299c20 docs: update udbx4j release readiness`。
+- `udbx4spec` 提交状态：复核时 `main` 与 `origin/main` 同步，已打 tag `v1.1.0`；最近提交包括 `ec4d9e3 docs: prepare udbx4spec v1.1.0 release`、`1087ea2 chore: add compliance fixture tools`、`3f0f271 refactor: align reference APIs with stable surface`、`11ea7dd test: add stable compliance fixtures`、`2c284a6 docs: define geotext and stable API surface`。
+- `udbx4j` 提交状态：复核时 `main` 与 `origin/main` 同步，已打 tag `v2.1.0`；最近提交包括 `c9a6082 test: satisfy udbx4j release coverage gate`、`716ec41 docs: prepare udbx4j v2.1.0 release`、`3ca9183 docs: align Java project governance and performance notes`、`9b3a7e2 test: add stable compliance and real sample coverage`、`a90493c feat: align SDK implementation with stable compliance surface`。
+- `udbx4ts` 提交状态：复核时 `main` 与 `origin/main` 同步，已打 tag `v0.4.0`；最近提交包括 `9e3953e docs: prepare udbx4ts v0.4.0 release`、`cf754da docs: align TypeScript public API and compliance docs`、`b0a410f chore: add TypeScript performance baseline tooling`、`6d85741 test: add stable compliance and real sample coverage`、`ffcec04 feat: align browser runtime with stable dataset API`。
+- `udbx4go` 提交状态：复核时 `main` 与 `origin/main` 同步，已打 tag `v0.1.0`；最近提交包括 `75f0629 docs: prepare udbx4go v0.1.0 release`、`52188ed docs: align Go governance and performance notes`、`1e7f6a0 chore: add Go roundtrip fixture generator`、`4eb14b8 test: add stable compliance and real sample coverage`、`e419f8d feat: align dataset semantics with stable API`。
+- 未提交但保留的本地文件：治理执行完成时无根仓库未提交业务文件；`udbx-copilot` 仍不是 Git 仓库；`data/henan.udbx` 仍按待定授权处理，不纳入公开提交和发布资产。
+- 验证命令结果：复核时根仓库和四个 SDK 仓库均显示 `main...origin/main` 且无未提交变更；发布准备文档记录 `udbx4j make test` / `make test-stable-t3`、`udbx4ts npm run typecheck` / `npm test` / `npm run test:browser`、`udbx4go go test ./...` / `go test -race ./...` / `make test-stable-t3` 已通过。
+- 后续提交流程：继续保持多仓库独立发布结构；跨语言语义先提交 `udbx4spec`，再提交各 SDK；根仓库只承载治理、路线、样本和跨项目文档。

@@ -29,7 +29,7 @@
 - Modify: `docs/samples/README.md`
 - Modify: `docs/samples/compatibility-matrix.md`
 
-- [ ] **Step 1: 确认来源和授权信息**
+- [x] **Step 1: 确认来源和授权信息**
 
 向样本提供方确认以下字段，并写入 `docs/samples/README.md`：
 
@@ -40,7 +40,7 @@
 - 授权名称：按提供方确认填写，例如示例数据授权、开源仓库随附授权或单独授权说明
 ```
 
-- [ ] **Step 2: 校验源样本 SHA-256**
+- [x] **Step 2: 校验源样本 SHA-256**
 
 Run:
 
@@ -54,7 +54,7 @@ Expected:
 b3cbac16f48e4e07fec726c781c42feeff8d5fd85dad4f2381fa538f3afbde39  data/SampleData.udbx
 ```
 
-- [ ] **Step 3: 更新兼容矩阵候选状态**
+- [x] **Step 3: 更新兼容矩阵候选状态**
 
 在 `docs/samples/compatibility-matrix.md` 的 `SampleData.udbx` 下一步中加入：
 
@@ -70,7 +70,7 @@ b3cbac16f48e4e07fec726c781c42feeff8d5fd85dad4f2381fa538f3afbde39  data/SampleDat
 - Create: `udbx4spec/compliance/source-derived/README.md`
 - Modify: `udbx4spec/compliance/README.md`
 
-- [ ] **Step 1: 创建 manifest 初始结构**
+- [x] **Step 1: 创建 manifest 初始结构**
 
 Create `udbx4spec/compliance/source-derived/manifest.json`:
 
@@ -83,7 +83,7 @@ Create `udbx4spec/compliance/source-derived/manifest.json`:
 }
 ```
 
-- [ ] **Step 2: 创建目录说明**
+- [x] **Step 2: 创建目录说明**
 
 Create `udbx4spec/compliance/source-derived/README.md`:
 
@@ -95,7 +95,7 @@ Create `udbx4spec/compliance/source-derived/README.md`:
 T3 夹具必须由 `udbx4spec/tools/generate-source-derived-fixtures.mjs` 生成，不能手工编辑二进制文件。每个条目必须在 `manifest.json` 中记录源样本、源 SHA-256、抽取条件、授权状态、脱敏状态和规范价值。
 ```
 
-- [ ] **Step 3: 更新 compliance 入口**
+- [x] **Step 3: 更新 compliance 入口**
 
 在 `udbx4spec/compliance/README.md` 的目录结构中加入：
 
@@ -116,7 +116,7 @@ T3 夹具必须由 `udbx4spec/tools/generate-source-derived-fixtures.mjs` 生成
 **Files:**
 - Create: `udbx4spec/tools/generate-source-derived-fixtures.mjs`
 
-- [ ] **Step 1: 编写脚本骨架**
+- [x] **Step 1: 编写脚本骨架**
 
 Create `udbx4spec/tools/generate-source-derived-fixtures.mjs`:
 
@@ -194,7 +194,7 @@ try {
 console.log("Source-derived fixtures generated.");
 ```
 
-- [ ] **Step 2: 运行生成脚本**
+- [x] **Step 2: 运行生成脚本**
 
 Run:
 
@@ -214,7 +214,7 @@ Source-derived fixtures generated.
 **Files:**
 - Modify: `udbx4spec/tools/check-fixtures.mjs`
 
-- [ ] **Step 1: 增加 source-derived 路径常量**
+- [x] **Step 1: 增加 source-derived 路径常量**
 
 在 manifest 路径定义附近加入：
 
@@ -223,7 +223,7 @@ const sourceDerivedRoot = resolve(specRoot, "compliance/source-derived");
 const sourceDerivedManifestPath = resolve(sourceDerivedRoot, "manifest.json");
 ```
 
-- [ ] **Step 2: 增加 T3 字段校验函数**
+- [x] **Step 2: 增加 T3 字段校验函数**
 
 在 `validateCommonFixtureEntry` 后加入：
 
@@ -250,7 +250,7 @@ function validateSourceDerivedEntry(entry) {
 }
 ```
 
-- [ ] **Step 3: 接入 source-derived manifest 校验**
+- [x] **Step 3: 接入 source-derived manifest 校验**
 
 在其他 manifest 校验块后加入：
 
@@ -281,7 +281,7 @@ if (sourceDerivedManifest) {
 }
 ```
 
-- [ ] **Step 4: 运行校验**
+- [x] **Step 4: 运行校验**
 
 Run:
 
@@ -305,7 +305,7 @@ Expected:
 - Modify: `udbx4spec/compliance/roundtrip-matrix.md`
 - Modify: `docs/samples/compatibility-matrix.md`
 
-- [ ] **Step 1: TypeScript 增加 T3 读取测试**
+- [x] **Step 1: TypeScript 增加 T3 读取测试**
 
 测试应读取：
 
@@ -321,15 +321,15 @@ udbx4spec/compliance/source-derived/sampledata/county-t/smid-1-smgeometry.bin
 原始字节长度与 manifest 一致。
 ```
 
-- [ ] **Step 2: Java 增加 T3 读取测试**
+- [x] **Step 2: Java 增加 T3 读取测试**
 
 验收要求同 TypeScript。若 Java 暂不支持异常文本字节容错，应在合规报告中标记 `experimental T3 not-run`，不能标记为通过。
 
-- [ ] **Step 3: Go 增加 T3 读取测试**
+- [x] **Step 3: Go 增加 T3 读取测试**
 
 验收要求同 TypeScript。Go 已支持异常文本字节容错读取时，应断言解码不会丢失原始字节。
 
-- [ ] **Step 4: 更新矩阵**
+- [x] **Step 4: 更新矩阵**
 
 在 `udbx4spec/compliance/roundtrip-matrix.md` 的 R6 中记录：
 
@@ -344,7 +344,7 @@ udbx4spec/compliance/source-derived/sampledata/county-t/smid-1-smgeometry.bin
 - Modify: `RELEASE.md`
 - Modify: `docs/guides/compliance-testing.md`
 
-- [ ] **Step 1: 判断是否从 experimental 提升到 stable**
+- [x] **Step 1: 判断是否从 experimental 提升到 stable**
 
 只有同时满足以下条件才允许提升：
 
@@ -356,7 +356,7 @@ check-fixtures 通过；
 没有把样本偶然值写成格式规则。
 ```
 
-- [ ] **Step 2: 更新发布门禁**
+- [x] **Step 2: 更新发布门禁**
 
 若 T3 变为 `stable`，`RELEASE.md` 和 `docs/guides/compliance-testing.md` 必须要求发布前运行：
 
@@ -372,3 +372,13 @@ node tools/check-fixtures.mjs
 - Spec coverage: 本计划覆盖 T3 准入元数据、目录和 manifest、生成脚本、校验脚本、三端验证、stable 提升和发布门禁。
 - Placeholder scan: 本计划未使用 TBD、TODO 或“后续补充”作为执行步骤；授权字段必须由维护者确认后填写。
 - Type consistency: `tier`、`stability`、`usage`、`source`、`licenseStatus`、`deidentification`、`specValue` 与 `docs/guides/source-fixture-admission.md` 保持一致。
+
+## 执行结果记录
+
+- 当前状态：已完成。原计划中的 `experimental` T3 候选已扩展并提升为首批 `stable` source-derived 夹具。
+- 已接入资产：`sampledata-county-t-smid-1-smgeometry`、`sampledata-caddt-smid-1-smgeometry`、`sampledata-caddt-smid-16-smgeometry`、`sampledata-caddt-smid-63-smgeometry`、`sampledata-3d-srid-zero-metadata`。
+- 生成入口：`udbx4spec/tools/generate-source-derived-fixtures.mjs`。
+- 校验入口：`udbx4spec/tools/check-fixtures.mjs` 已校验 source-derived manifest、文件大小、SHA-256、GeoText / CAD / 3D metadata 关键语义、stable 授权字段、生成工具版本和脱敏结论。
+- 文档入口：`docs/samples/README.md`、`docs/samples/compatibility-matrix.md`、`docs/samples/licenses/sampledata-public-distribution-confirmation.md`、`docs/guides/source-fixture-admission.md`、`udbx4spec/compliance/fixture-standard.md`、`udbx4spec/compliance/roundtrip-matrix.md`、`RELEASE.md` 和 `docs/guides/compliance-testing.md` 已同步 stable T3 准入和发布门禁。
+- 三端验证：Java、TypeScript、Go 均已接入 stable T3 bytes / metadata 和真实样本读取验证，发布前通过各实现的 `test-stable-t3` 门禁覆盖。
+- 后续未完成事项：继续确认 `SampleData.udbx` 异常文本字节的编码来源；`henan.udbx` 公开状态确认前仍不得进入公开 T3 source-derived 夹具。
