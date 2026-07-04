@@ -80,12 +80,32 @@
 
 目标：提供只读的 UDBX 合规验证工具，输出机器可读和人类可读报告。
 
-第一阶段范围：
+v1 输入输出契约：
+
+- 输入：本地 `.udbx` 文件路径。
+- 输出：JSON report 和 Markdown report。
+- Exit code `0`：完成验证且没有 fail。
+- Exit code `1`：完成验证但存在 validation fail。
+- Exit code `2`：CLI 参数错误、文件不可读、无法打开文件或运行环境错误。
+
+v1 报告结构：
+
+- `file`：输入路径、真实路径、文件大小、mtime、可选 sha256。
+- `summary`：数据集数量、对象总数、pass / warn / fail 计数。
+- `checks[]`：每条检查的 `id`、`level`、`status`、`message`、`dataset`、`evidence`。
+- `unsupported[]`：当前 SDK 或 `udbx4spec` 最小基线外的能力，必须以 warning 呈现，不得伪装成通过。
+- Markdown report 必须与 JSON report 使用同一检查结果生成。
+
+v1 检查项：
 
 - 打开 UDBX 文件。
-- 检查必需系统表是否存在。
-- 调用 SDK 列出数据集、字段、对象数和空间元信息。
-- 对照 `udbx4spec` 当前 DatasetKind / FieldType / stable T3 规则输出 pass / warn / fail。
+- 可列出数据集。
+- `DatasetKind` 属于 `udbx4spec` 当前最小基线；基线外类型输出 unsupported warning。
+- `FieldType` 属于 `udbx4spec` 当前字段集合；未知字段类型输出 fail。
+- 对象数可读取。
+- 空间数据集有几何列，或存在由 SDK 解释后的 `SmIndexKey` / 空间元信息证据。
+- Text / CAD 按最小基线验证：Text 关注 GeoText 最小结构，CAD 关注最小 GeoHeader。
+- 对照 `udbx4spec` 当前 stable T3 规则输出 pass / warn / fail。
 - 输出 JSON 和 Markdown 报告。
 
 暂不纳入：
@@ -100,17 +120,33 @@
 - validator 必须基于 SDK 和 `udbx4spec` 合规资产。
 - validator 不复制 SQLite 系统表解析、GAIA 编解码或字段映射。
 - SDK 缺失的验证能力应先补 SDK，再由 validator 调用。
+- v1 优先基于 `udbx4go` 实现 CLI，服务跨平台命令行和后续桌面工具集成。
+- 若检查项需要 SDK 尚未公开的系统表信息，先在 `udbx4go` 增加只读诊断 API；validator 不直接查询系统表。
+- validator 不修复、不写回、不生成补丁文件。
 
 ## converter
 
 目标：提供明确边界的转换工具，用于把 SDK 已支持的数据集导出到常见中间格式或从中间格式导入 UDBX。
 
-第一阶段范围：
+v1 范围：
 
+- UDBX -> dataset inventory JSON。
+- UDBX tabular -> CSV。
+- UDBX vector -> GeoJSON 或 JSON Lines。
+- UDBX Text / CAD -> JSON Lines with SDK geometry model。
 - 只支持 SDK 当前最小合规基线内的数据集：2D/3D vector、tabular、Text 最小结构、CAD 最小 GeoHeader。
 - 优先实现只读导出，不覆盖输入文件。
-- 输出格式优先选择 GeoJSON / JSON Lines / CSV 这类开发者可检查格式。
-- 每次写操作必须写入新路径，并给出清晰覆盖策略。
+- 输出格式必须是开发者可检查格式，避免产生不可解释的二进制中间产物。
+
+写操作安全规则：
+
+- 必须显式传入 `--output`。
+- 默认不覆盖已有输出。
+- 覆盖已有输出必须显式使用 `--overwrite`。
+- 失败不得修改输入 UDBX。
+- 日志必须说明导出数据集、行数和跳过原因。
+- 输出目录不存在时可以创建目录，但必须在日志中说明。
+- 写入临时文件后原子替换目标文件；若平台不支持原子替换，必须保留失败清理逻辑。
 
 暂不纳入：
 
@@ -118,12 +154,14 @@
 - 复杂 Text 样式完整保真。
 - Network / Model 转换。
 - 坐标投影转换。
+- 写回原 UDBX 文件。
 
 边界：
 
 - converter 通过 SDK 读写 UDBX。
 - converter 不实现私有格式解析分支。
 - 如果目标格式需要表达 SDK 尚未公开的能力，应先扩展 `udbx4spec` 和 SDK。
+- converter 不绕过 SDK 读取系统表、字段映射、GAIA、GeoText 或 CAD BLOB。
 
 ## 工具生态实施顺序
 

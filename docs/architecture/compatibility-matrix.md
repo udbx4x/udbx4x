@@ -93,8 +93,8 @@
 |---|---|---|---|
 | `udbx-copilot` | `udbx4ts` | ⚠️ | 本地 inspect/ask/explain，仍需 fallback 和缓存策略 |
 | `udbx4go-viewer` | `udbx4go` | ⚠️ | Wails + React 实现存在，仍需功能稳定化和真实样本验证 |
-| validator | 待定 | ❌ | 应基于 SDK 和 `udbx4spec` 合规资产 |
-| converter | 待定 | ❌ | 应基于 SDK，不复制解析逻辑 |
+| validator | `udbx4go` 优先 | ⚠️ | v1 只读边界、JSON/Markdown 报告、exit code 和 SDK 依赖规则已定义；实现未开始 |
+| converter | SDK 优先，具体实现待定 | ⚠️ | v1 安全导出边界、写操作规则和暂不支持范围已定义；实现未开始 |
 
 ## 当前关键缺口
 
@@ -104,4 +104,4 @@
 4. M4 最小跨语言一致性已完成；新增复杂 Text/CAD、Network、Model 或新 T3 stable 夹具时必须同步扩展 roundtrip 矩阵。
 5. `udbx4go-viewer` 需要补齐真实样本打开、分页展示和错误状态验证。
 6. `udbx-copilot` 需要明确无 LLM 或远程 planner 不可用时的降级行为，并把 inspect-first 流程作为稳定降级路径。
-7. validator / converter 尚未实现，必须先定义基于 SDK 的边界、输入输出和验收门禁。
+7. validator / converter 尚未实现；M5 已定义基于 SDK 的边界、输入输出和验收门禁，后续实现不得复制 SDK 底层解析逻辑。

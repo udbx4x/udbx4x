@@ -201,7 +201,7 @@ Expected: 三个命令均退出码为 `0`。
 - Future Create: `validator/README.md`
 - Future Test: validator CLI tests
 
-- [ ] **Step 1: 定义 validator v1 输入输出**
+- [x] **Step 1: 定义 validator v1 输入输出**
 
 validator v1 必须是只读工具：
 
@@ -213,7 +213,7 @@ Exit code 1: validation fail
 Exit code 2: cannot open file or invalid CLI usage
 ```
 
-- [ ] **Step 2: 定义 validator v1 检查项**
+- [x] **Step 2: 定义 validator v1 检查项**
 
 v1 检查项：
 
@@ -227,9 +227,16 @@ FieldType 属于 udbx4spec 当前字段集合；
 Text/CAD 标记为最小基线支持范围。
 ```
 
-- [ ] **Step 3: 定义 validator SDK 依赖**
+- [x] **Step 3: 定义 validator SDK 依赖**
 
 优先基于 `udbx4go` 实现 CLI。若某项检查需要 SDK 未公开的系统表信息，先补 `udbx4go` 公开只读诊断 API，不在 validator 中直接查系统表。
+
+**执行记录（2026-07-04）：**
+
+- `docs/architecture/tool-backlog.md` 已定义 validator v1 输入、JSON/Markdown 输出、exit code `0` / `1` / `2`。
+- 已定义 validator v1 报告结构：`file`、`summary`、`checks[]`、`unsupported[]`。
+- 已定义 v1 检查项：可打开文件、列出数据集、DatasetKind / FieldType 基线匹配、对象数读取、空间元信息、Text / CAD 最小基线。
+- 已明确 validator v1 优先基于 `udbx4go` 实现；需要系统表信息时先补 `udbx4go` 只读诊断 API，不在 validator 中直接查系统表。
 
 ## Task 5: 设计 converter 边界
 
@@ -238,7 +245,7 @@ Text/CAD 标记为最小基线支持范围。
 - Future Create: `converter/README.md`
 - Future Test: converter CLI tests
 
-- [ ] **Step 1: 定义 converter v1 范围**
+- [x] **Step 1: 定义 converter v1 范围**
 
 converter v1 优先只读导出：
 
@@ -249,7 +256,7 @@ UDBX vector -> GeoJSON / JSON Lines
 UDBX Text/CAD -> JSON Lines with SDK geometry model
 ```
 
-- [ ] **Step 2: 定义写操作安全规则**
+- [x] **Step 2: 定义写操作安全规则**
 
 写操作必须满足：
 
@@ -261,7 +268,7 @@ UDBX Text/CAD -> JSON Lines with SDK geometry model
 日志必须说明导出数据集、行数和跳过原因。
 ```
 
-- [ ] **Step 3: 定义暂不支持范围**
+- [x] **Step 3: 定义暂不支持范围**
 
 明确暂不支持：
 
@@ -273,6 +280,12 @@ Network / Network3D / Model 转换；
 写回原 UDBX 文件。
 ```
 
+**执行记录（2026-07-04）：**
+
+- `docs/architecture/tool-backlog.md` 已定义 converter v1 范围：dataset inventory JSON、tabular CSV、vector GeoJSON / JSON Lines、Text / CAD JSON Lines with SDK geometry model。
+- 已定义写操作安全规则：必须显式 `--output`，默认不覆盖，覆盖需 `--overwrite`，失败不得修改输入 UDBX，日志必须说明导出数据集、行数和跳过原因。
+- 已明确暂不支持投影转换、复杂 CAD 保真编辑、复杂 Text 样式完整保真、Network / Network3D / Model 转换、写回原 UDBX 文件。
+
 ## Task 6: 更新风险和本地开发入口
 
 **Files:**
@@ -280,7 +293,7 @@ Network / Network3D / Model 转换；
 - Modify: `docs/guides/local-development.md`
 - Modify: `docs/standards/deployment.md`
 
-- [ ] **Step 1: 更新风险登记**
+- [x] **Step 1: 更新风险登记**
 
 新增或更新工具风险：
 
@@ -291,7 +304,7 @@ validator/converter 边界未固化前容易复制 SDK 解析逻辑；
 converter 写操作有误写输入文件风险。
 ```
 
-- [ ] **Step 2: 更新本地开发命令**
+- [x] **Step 2: 更新本地开发命令**
 
 `docs/guides/local-development.md` 应列出：
 
@@ -300,16 +313,22 @@ cd udbx4go/cmd/udbx4go-viewer && go test ./...
 cd udbx-copilot && npm run typecheck && npm test && npm run build
 ```
 
-- [ ] **Step 3: 更新工具发布约束**
+- [x] **Step 3: 更新工具发布约束**
 
 `docs/standards/deployment.md` 应说明 viewer、copilot、validator、converter 发布前必须声明依赖 SDK 版本、只读/写入行为和支持范围。
+
+**执行记录（2026-07-04）：**
+
+- `docs/architecture/risk-register.md` 已更新 viewer 前端自动化 UI 验证缺口、copilot 远程 planner 降级路径、validator / converter 边界和 converter 写操作风险。
+- `docs/guides/local-development.md` 已列出 `udbx4go-viewer` 后端快速验证命令和 `udbx-copilot` typecheck / test / build 快速验证命令。
+- `docs/standards/deployment.md` 已明确工具发布必须声明依赖 SDK 版本、只读/写入行为和支持范围。
 
 ## Task 7: 最终验证
 
 **Files:**
 - Read: repository root
 
-- [ ] **Step 1: 文档一致性扫描**
+- [x] **Step 1: 文档一致性扫描**
 
 Run:
 
@@ -319,7 +338,7 @@ rg -n "复制 SDK|直接解析|validator|converter|udbx4go-viewer|udbx-copilot|M
 
 Expected: 工具边界一致，未出现鼓励工具复制底层解析的表述。
 
-- [ ] **Step 2: 合规资产检查**
+- [x] **Step 2: 合规资产检查**
 
 Run:
 
@@ -334,7 +353,7 @@ Expected:
 合规资产检查通过。
 ```
 
-- [ ] **Step 3: 提交计划和文档**
+- [x] **Step 3: 提交计划和文档**
 
 Run:
 
@@ -345,6 +364,12 @@ git commit -m "docs: define M5 tool ecosystem plan"
 ```
 
 Expected: 生成一个只包含 M4 状态记录和 M5 工具生态计划的文档提交。
+
+**执行记录（2026-07-04）：**
+
+- 已运行文档一致性扫描，命中内容为路线图、工具边界、风险、禁止复制 SDK 底层解析逻辑和 M5 执行记录，未发现鼓励工具直接解析底层格式的表述。
+- 已运行 `cd udbx4spec && node tools/check-fixtures.mjs`，输出 `合规资产检查通过。`
+- 本轮提交范围限定为 M5 工具生态边界、能力矩阵、风险、本地开发入口、发布约束和计划进度文档。
 
 ## Self-Review
 

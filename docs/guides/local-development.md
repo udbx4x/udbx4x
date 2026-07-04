@@ -90,6 +90,12 @@ npm test
 npm run build
 ```
 
+快速验证：
+
+```bash
+cd udbx-copilot && npm run typecheck && npm test && npm run build
+```
+
 #### `udbx4go-viewer`
 
 ```bash
@@ -98,6 +104,12 @@ go test ./...
 cd frontend
 npm install
 npm test -- --run
+```
+
+后端快速验证：
+
+```bash
+cd udbx4go/cmd/udbx4go-viewer && go test ./...
 ```
 
 若 viewer 前端尚未配置自动化测试，至少按 `udbx4go/cmd/udbx4go-viewer/README.md` 记录手工验证步骤，并在工具稳定化任务中补齐测试框架。

@@ -18,9 +18,9 @@
 | 样本文件来源和授权未记录 | 公开使用和 CI 分发存在风险 | 中 | 高 | `SampleData.udbx` 已记录公开确认、哈希、授权确认文件、生成产品版本、T3 派生夹具和无需脱敏结论；`henan.udbx` 公开状态仍待确认 | 项目维护者 |
 | 网络和三维模型数据集误标为已支持 | `SmDatasetType=4/203/204/205` 若被当作普通矢量或 CAD 处理，会造成错误 API 语义和兼容承诺 | 中 | 高 | 已形成 `docs/architecture/dataset-type-boundary-decisions.md`，当前仅归档为观察证据，不进入最小合规门禁 | SDK 维护者 |
 | 根目录长期文档刚建立，后续可能再次分散 | 贡献者入口混乱 | 中 | 中 | 以 `AGENTS.md` 和 P0 文档为唯一入口 | 文档维护者 |
-| `udbx4go-viewer` 功能仍处于原型稳定化阶段 | 工具演示和真实文件浏览体验不稳定 | 中 | 中 | 以 Wails 实现为准，补齐打开文件、数据集列表、分页记录和错误状态验证 | 工具维护者 |
-| `udbx-copilot` 远程 planner 不可用时体验不稳定 | 演示和售前场景失败 | 中 | 中 | 增加 inspect-first fallback 和清晰错误信息 | 工具维护者 |
-| validator / converter 边界未固化 | 工具层可能复制 SDK 解析逻辑，造成格式事实分叉 | 中 | 高 | 先按 `docs/architecture/tool-backlog.md` 定义只读 validator 和安全 converter 边界；SDK 缺口先回到 `udbx4spec` 和对应 SDK | 工具维护者 |
+| `udbx4go-viewer` 缺少自动化 UI 验证 | 工具演示和真实文件浏览体验不稳定，前端回归只能依赖手工脚本 | 中 | 中 | 以 Wails 实现为准，后端已补真实样本测试；前端在测试框架补齐前按 README 手工脚本验收 | 工具维护者 |
+| `udbx-copilot` 远程 planner 不可用时体验不稳定 | 演示和售前场景失败 | 中 | 中 | 增加 inspect-first fallback、清晰错误信息和非零退出码；当前本地代码已验证但目录版本化策略待确认 | 工具维护者 |
+| validator / converter 边界未固化 | 工具层可能复制 SDK 解析逻辑，造成格式事实分叉 | 中 | 高 | 已按 `docs/architecture/tool-backlog.md` 定义只读 validator 和安全 converter 边界；SDK 缺口先回到 `udbx4spec` 和对应 SDK | 工具维护者 |
 | converter 写操作误写输入文件 | 用户原始 UDBX 文件可能被破坏 | 中 | 高 | converter v1 优先只读导出；写操作必须显式 `--output`，默认不覆盖，失败不得修改输入文件 | 工具维护者 |
 | 二进制解析缺少畸形输入测试 | 恶意文件可能触发崩溃或资源耗尽 | 中 | 高 | 建立安全测试夹具和边界检查规范 | SDK 维护者 |
 | 发布流程依赖个人经验 | 发布结果不可重复 | 中 | 中 | 执行 `RELEASE.md` 本地门禁，补 release checklist | release maintainer |
