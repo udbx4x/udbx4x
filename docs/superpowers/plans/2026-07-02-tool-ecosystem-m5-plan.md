@@ -40,15 +40,15 @@ M5 不重新实现 SDK 格式能力。若工具需求暴露 SDK 缺口，必须�
 - Modify: `udbx4spec/compliance/roundtrip-matrix.md`
 - Modify: `docs/architecture/compatibility-matrix.md`
 
-- [ ] **Step 1: 明确 M4 六组合状态**
+- [x] **Step 1: 明确 M4 六组合状态**
 
 在 `udbx4spec/compliance/roundtrip-matrix.md` 中维护 M4 六组合状态表，必须包含写出实现、读取实现、夹具、自动化证据和状态。
 
-- [ ] **Step 2: 更新能力矩阵**
+- [x] **Step 2: 更新能力矩阵**
 
 在 `docs/architecture/compatibility-matrix.md` 中说明 M4 最小跨语言一致性已完成，并声明新增复杂能力时必须扩展 roundtrip 矩阵。
 
-- [ ] **Step 3: 验证合规资产**
+- [x] **Step 3: 验证合规资产**
 
 Run:
 
@@ -71,11 +71,11 @@ Expected:
 - Modify: `udbx4go/cmd/udbx4go-viewer/frontend/src/App.tsx`
 - Test: `udbx4go/cmd/udbx4go-viewer/...`
 
-- [ ] **Step 1: 确认只读边界**
+- [x] **Step 1: 确认只读边界**
 
 README 必须说明 viewer 当前只读，支持打开文件、列出数据集、分页查看记录、显示错误和关闭文件。
 
-- [ ] **Step 2: 后端测试打开真实样本**
+- [x] **Step 2: 后端测试打开真实样本**
 
 为后端补充测试，覆盖 `data/SampleData.udbx`：
 
@@ -86,7 +86,7 @@ LoadDatasetPage("BaseMap_P", 1) 返回非空 rows 和 columns；
 CloseUDBXFile() 后再次 ListDatasets() 返回错误。
 ```
 
-- [ ] **Step 3: 后端错误状态测试**
+- [x] **Step 3: 后端错误状态测试**
 
 补充测试：
 
@@ -97,7 +97,7 @@ page < 1 被归一到 1；
 page > totalPages 被归一到 totalPages。
 ```
 
-- [ ] **Step 4: 前端状态验收**
+- [x] **Step 4: 前端状态验收**
 
 前端至少通过单元测试或手工脚本覆盖：
 
@@ -108,7 +108,7 @@ page > totalPages 被归一到 totalPages。
 选择数据集后触发第一页加载。
 ```
 
-- [ ] **Step 5: 验证 viewer**
+- [x] **Step 5: 验证 viewer**
 
 Run:
 
@@ -120,6 +120,16 @@ npm test -- --run
 ```
 
 Expected: 后端和前端测试均通过。若当前前端没有测试框架，本步骤先在 README 记录手工验证脚本，并新增测试框架作为后续任务。
+
+**执行记录（2026-07-04）：**
+
+- `udbx4go/cmd/udbx4go-viewer/README.md` 已声明 viewer 当前只读边界、关闭/切换文件释放 `DataSource`、不提供编辑/保存/转换/投影变换、不绕过 SDK 解析系统表或二进制几何。
+- 新增 `udbx4go/cmd/udbx4go-viewer/app_test.go`，覆盖打开 `data/SampleData.udbx`、列出 `BaseMap_P` / `County_T` / `CADDT`、分页读取 `BaseMap_P`、关闭文件后拒绝继续读取、打开不存在文件后清理旧数据源状态、页码上下界归一。
+- `udbx4go/cmd/udbx4go-viewer/app.go` 已修复打开新文件前关闭旧 `DataSource` 后未清空状态的问题，避免失败打开后保留已关闭 datasource。
+- 已运行 `cd udbx4go/cmd/udbx4go-viewer && go test ./...`，退出码 `0`。
+- 已运行 `cd udbx4go && GOCACHE=/private/tmp/udbx4go-gocache go test ./...`，退出码 `0`。
+- 已运行 `cd udbx4go/cmd/udbx4go-viewer/frontend && npm run build`，退出码 `0`；仍有 Vite/MUI `use client` 和 chunk size 警告。
+- 已运行 `cd udbx4go/cmd/udbx4go-viewer/frontend && npm test -- --run`，当前失败原因为 `frontend/package.json` 缺少 `test` script；README 已记录手工验收脚本，前端测试框架列为后续任务。
 
 ## Task 3: 稳定 `udbx-copilot`
 
