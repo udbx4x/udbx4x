@@ -182,6 +182,18 @@ npm run build
 
 Expected: 三个命令均退出码为 `0`。
 
+**执行记录（2026-07-04）：**
+
+- 已在本地 `udbx-copilot` 工作区补充 OpenAI 缺少 `OPENAI_API_KEY` 时的 provider 测试。
+- 已在本地 `udbx-copilot` 工作区补充 `runCli(...)` 测试，覆盖 `--planner openai` 且缺少 `OPENAI_API_KEY` 时返回退出码 `1`，错误信息包含 `OPENAI_API_KEY` 并建议使用 inspect-first fallback。
+- 已在本地 `udbx-copilot` 工作区调整 CLI 行为：`failed`、`unsupported`、`ambiguous` 的 `ask` 结果返回非零退出码，并输出 fallback 建议。
+- 已在本地 `udbx-copilot/README.md` 补充默认 `heuristic`、远程 planner 缺 key/HTTP 失败行为、inspect-first fallback、summary cache 键和缓存上限说明。
+- 已运行 `cd udbx4ts && npm rebuild better-sqlite3` 修复当前 Node 版本下的本地原生模块 ABI 不匹配。
+- 已运行 `cd udbx-copilot && npm run typecheck`，退出码 `0`。
+- 已运行 `cd udbx-copilot && npm test`，退出码 `0`，共 `13` 个测试通过。
+- 已运行 `cd udbx-copilot && npm run build`，退出码 `0`。
+- 当前阻塞：根仓库 `.gitignore` 明确忽略 `udbx-copilot/`，且该目录没有独立 `.git`；本地改动无法按常规方式提交。需要先决定 `udbx-copilot` 是进入根仓库跟踪、恢复为独立仓库，还是继续作为本地实验目录维护。
+
 ## Task 4: 设计 validator 边界
 
 **Files:**
