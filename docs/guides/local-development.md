@@ -82,6 +82,8 @@ go test ./...
 
 #### `udbx-copilot`
 
+`udbx-copilot` 是嵌套在工作区内的独立 Git 仓库。进入该目录后，Git 状态、提交和推送都在 `github.com/udbx4x/udbx-copilot` 仓库内完成；根仓库继续忽略 `udbx-copilot/`。
+
 ```bash
 cd udbx-copilot
 npm install

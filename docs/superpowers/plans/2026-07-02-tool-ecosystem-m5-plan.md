@@ -193,6 +193,7 @@ Expected: 三个命令均退出码为 `0`。
 - 已运行 `cd udbx-copilot && npm test`，退出码 `0`，共 `13` 个测试通过。
 - 已运行 `cd udbx-copilot && npm run build`，退出码 `0`。
 - 当前阻塞：根仓库 `.gitignore` 明确忽略 `udbx-copilot/`，且该目录没有独立 `.git`；本地改动无法按常规方式提交。需要先决定 `udbx-copilot` 是进入根仓库跟踪、恢复为独立仓库，还是继续作为本地实验目录维护。
+- 版本化阻塞已解除：`udbx-copilot` 已初始化为独立仓库 `https://github.com/udbx4x/udbx-copilot`，根仓库继续只记录工具生态边界和计划。
 
 ## Task 4: 设计 validator 边界
 

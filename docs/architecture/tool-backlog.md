@@ -4,6 +4,8 @@
 
 ## `udbx-copilot`
 
+仓库状态：`udbx-copilot` 已作为独立仓库 `https://github.com/udbx4x/udbx-copilot` 管理。根 `udbx4x` 仓库只维护工具生态边界和路线图，不直接跟踪 CLI 源码。
+
 ### 远程 planner 不可用时的降级模式
 
 目标：当 planner 模型不可用时，提供 inspect-first 的明确降级路径。
