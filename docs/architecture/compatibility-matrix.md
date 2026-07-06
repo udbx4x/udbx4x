@@ -91,10 +91,10 @@
 
 | 工具 | 依赖 SDK | 状态 | 说明 |
 |---|---|---|---|
-| `udbx-copilot` | `udbx4ts` | ⚠️ | 本地 inspect/ask/explain，仍需 fallback 和缓存策略 |
-| `udbx4go-viewer` | `udbx4go` | ⚠️ | Wails + React 实现存在，仍需功能稳定化和真实样本验证 |
-| validator | `udbx4go` 优先 | ⚠️ | v1 只读边界、JSON/Markdown 报告、exit code 和 SDK 依赖规则已定义；实现未开始 |
-| converter | SDK 优先，具体实现待定 | ⚠️ | v1 安全导出边界、写操作规则和暂不支持范围已定义；实现未开始 |
+| `udbx-copilot` | `udbx4ts` | ⚠️ | 已迁移为独立仓库；本地 heuristic planner、远程 planner 缺 key 失败、inspect-first fallback、summary cache 和 CI 已验证；后续重点是更多真实问答任务和发布节奏 |
+| `udbx4go-viewer` | `udbx4go` | ⚠️ | Wails + React 实现存在，后端真实样本打开、数据集列表、分页和错误状态已验证；前端自动化测试仍缺 |
+| validator | `udbx4go` | ⚠️ | v1 只读 CLI 已实现 JSON/Markdown 报告、exit code、真实样本 smoke test 和 SDK 依赖边界；后续补更多检查项和发布门禁 |
+| converter | `udbx4go` | ⚠️ | v1 inventory JSON 只读导出已实现；CSV、GeoJSON / JSON Lines 后续扩展 |
 
 ## 当前关键缺口
 
@@ -102,6 +102,6 @@
 2. `udbx4spec` 合规夹具分层和 manifest 校验已标准化，首批 T3 `stable` source-derived 夹具已接入；仍需按 T3 准入规则扩展更多真实样本、异常样本与复杂文本/CAD 几何夹具。
 3. `SmDatasetType=4/203/204/205` 已按白皮书和 `SampleData.udbx` 形成支持边界决策，见 [数据集类型支持边界决策](./dataset-type-boundary-decisions.md)。
 4. M4 最小跨语言一致性已完成；新增复杂 Text/CAD、Network、Model 或新 T3 stable 夹具时必须同步扩展 roundtrip 矩阵。
-5. `udbx4go-viewer` 需要补齐真实样本打开、分页展示和错误状态验证。
-6. `udbx-copilot` 需要明确无 LLM 或远程 planner 不可用时的降级行为，并把 inspect-first 流程作为稳定降级路径。
-7. validator / converter 尚未实现；M5 已定义基于 SDK 的边界、输入输出和验收门禁，后续实现不得复制 SDK 底层解析逻辑。
+5. `udbx4go-viewer` 后端真实样本验证已补齐，下一缺口是前端自动化 UI 测试。
+6. `udbx-copilot` 已明确无 LLM 或远程 planner 不可用时的降级行为，并已作为独立仓库运行 CI；下一缺口是发布节奏和更多真实售前任务验证。
+7. validator / converter 已进入最小 Go CLI 实现阶段；后续扩展检查项和导出格式时仍不得复制 SDK 底层解析逻辑。

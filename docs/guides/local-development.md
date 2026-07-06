@@ -105,7 +105,7 @@ cd udbx4go/cmd/udbx4go-viewer
 go test ./...
 cd frontend
 npm install
-npm test -- --run
+npm run build
 ```
 
 后端快速验证：
@@ -114,7 +114,24 @@ npm test -- --run
 cd udbx4go/cmd/udbx4go-viewer && go test ./...
 ```
 
-若 viewer 前端尚未配置自动化测试，至少按 `udbx4go/cmd/udbx4go-viewer/README.md` 记录手工验证步骤，并在工具稳定化任务中补齐测试框架。
+viewer 前端当前尚未配置自动化测试脚本，至少运行 `npm run build` 并按 `udbx4go/cmd/udbx4go-viewer/README.md` 的手工脚本验收；后续工具稳定化任务应补齐前端测试框架。
+
+#### `udbx-validator`
+
+```bash
+cd udbx4go
+go test ./cmd/udbx-validator
+go run ./cmd/udbx-validator --format json ../data/SampleData.udbx
+go run ./cmd/udbx-validator --format markdown ../data/SampleData.udbx
+```
+
+#### `udbx-converter`
+
+```bash
+cd udbx4go
+go test ./cmd/udbx-converter
+go run ./cmd/udbx-converter inventory --output /tmp/sampledata-inventory.json --overwrite ../data/SampleData.udbx
+```
 
 ### 跨项目改动
 

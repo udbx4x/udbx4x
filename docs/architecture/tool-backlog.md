@@ -6,6 +6,8 @@
 
 仓库状态：`udbx-copilot` 已作为独立仓库 `https://github.com/udbx4x/udbx-copilot` 管理。根 `udbx4x` 仓库只维护工具生态边界和路线图，不直接跟踪 CLI 源码。
 
+M5 状态：inspect-first fallback、远程 planner 缺 key 非零退出、summary cache 文档和 CI 已完成。后续工作进入真实任务验证、发布节奏和更完整的 planner 能力建设。
+
 ### 远程 planner 不可用时的降级模式
 
 目标：当 planner 模型不可用时，提供 inspect-first 的明确降级路径。
@@ -58,6 +60,8 @@
 
 目标：把 viewer 从可运行原型推进到可验证工具。
 
+M5 状态：后端已覆盖 `data/SampleData.udbx` 打开、数据集列表、分页读取、关闭文件和错误状态；前端仍缺自动化 UI 测试，当前按 README 手工脚本验收。
+
 验收标准：
 
 - 能打开 `.udbx` 文件。
@@ -81,6 +85,8 @@
 ## validator
 
 目标：提供只读的 UDBX 合规验证工具，输出机器可读和人类可读报告。
+
+M6 状态：`udbx4go/cmd/udbx-validator` 已实现最小只读 CLI，支持 JSON / Markdown 报告、exit code `0` / `1` / `2` 和 `data/SampleData.udbx` smoke test。后续重点是扩展更多检查项、接入发布门禁和报告稳定性测试。
 
 v1 输入输出契约：
 
@@ -130,6 +136,8 @@ v1 检查项：
 
 目标：提供明确边界的转换工具，用于把 SDK 已支持的数据集导出到常见中间格式或从中间格式导入 UDBX。
 
+M6 状态：`udbx4go/cmd/udbx-converter` 已实现最小 inventory JSON 只读导出，覆盖 `--output`、`--overwrite`、已有输出拒绝和临时文件写入后 rename。后续按 CSV、GeoJSON / JSON Lines 顺序扩展。
+
 v1 范围：
 
 - UDBX -> dataset inventory JSON。
@@ -167,10 +175,10 @@ v1 范围：
 
 ## 工具生态实施顺序
 
-1. 先稳定 `udbx4go-viewer`，把已存在工具从原型变成可验证只读查看器。
-2. 再稳定 `udbx-copilot`，补齐 planner 不可用时的 inspect-first 降级路径和缓存策略。
-3. 然后设计 validator，优先做只读合规报告，作为 SDK 发布和用户文件诊断工具。
-4. 最后设计 converter，先做安全只读导出，再考虑受控写入。
+1. 已稳定 `udbx4go-viewer` 后端只读基线；下一步补前端自动化测试。
+2. 已稳定 `udbx-copilot` inspect-first 降级路径、缓存说明和独立仓库 CI。
+3. 已实现 validator 最小只读 CLI；下一步扩展检查项并纳入发布门禁。
+4. 已实现 converter inventory JSON 只读导出；下一步扩展 CSV、GeoJSON / JSON Lines。
 
 统一验收门禁：
 
