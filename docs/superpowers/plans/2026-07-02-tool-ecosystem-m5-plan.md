@@ -140,7 +140,7 @@ Expected: 后端和前端测试均通过。若当前前端没有测试框架，�
 - Modify: `udbx-copilot/src/state.ts`
 - Test: `udbx-copilot/tests/*.spec.ts`
 
-- [ ] **Step 1: 文档化 inspect-first fallback**
+- [x] **Step 1: 文档化 inspect-first fallback**
 
 README 必须说明：
 
@@ -151,11 +151,11 @@ openai/glm 缺少 API key 时 ask 返回 unsupported，并建议 inspect；
 inspect/list_fields/preview_rows 是售前降级路径。
 ```
 
-- [ ] **Step 2: 测试远程 planner 缺失 key**
+- [x] **Step 2: 测试远程 planner 缺失 key**
 
 现有 `planner-provider.spec.ts` 已覆盖 GLM 缺失 key；补齐 OpenAI 缺失 key 同等测试。
 
-- [ ] **Step 3: 测试 ask CLI 非零退出**
+- [x] **Step 3: 测试 ask CLI 非零退出**
 
 CLI 测试应覆盖：
 
@@ -165,11 +165,11 @@ CLI 测试应覆盖：
 错误信息建议使用 inspect。
 ```
 
-- [ ] **Step 4: 收紧摘要缓存说明**
+- [x] **Step 4: 收紧摘要缓存说明**
 
 `StateStore` 当前已有基于 realPath、mtimeMs、size 的 summary cache。文档必须说明缓存键、缓存上限、失效规则，以及敏感字段值不会作为默认摘要缓存目标。
 
-- [ ] **Step 5: 验证 copilot**
+- [x] **Step 5: 验证 copilot**
 
 Run:
 
@@ -192,8 +192,8 @@ Expected: 三个命令均退出码为 `0`。
 - 已运行 `cd udbx-copilot && npm run typecheck`，退出码 `0`。
 - 已运行 `cd udbx-copilot && npm test`，退出码 `0`，共 `13` 个测试通过。
 - 已运行 `cd udbx-copilot && npm run build`，退出码 `0`。
-- 当前阻塞：根仓库 `.gitignore` 明确忽略 `udbx-copilot/`，且该目录没有独立 `.git`；本地改动无法按常规方式提交。需要先决定 `udbx-copilot` 是进入根仓库跟踪、恢复为独立仓库，还是继续作为本地实验目录维护。
 - 版本化阻塞已解除：`udbx-copilot` 已初始化为独立仓库 `https://github.com/udbx4x/udbx-copilot`，根仓库继续只记录工具生态边界和计划。
+- 已运行独立仓库 CI，`udbx4x/udbx-copilot` `main` push 对应 GitHub Actions `CI` 通过。
 
 ## Task 4: 设计 validator 边界
 

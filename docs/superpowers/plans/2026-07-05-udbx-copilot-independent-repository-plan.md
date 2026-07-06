@@ -33,7 +33,7 @@
 - Read: `udbx-copilot/tests/cli.spec.ts`
 - Create: `/tmp/udbx-copilot-pre-migration.tar.gz`
 
-- [ ] **Step 1: 确认根仓库状态干净**
+- [x] **Step 1: 确认根仓库状态干净**
 
 Run:
 
@@ -48,7 +48,7 @@ Expected:
 ## main...origin/main
 ```
 
-- [ ] **Step 2: 确认 `udbx-copilot/` 当前被根仓库忽略**
+- [x] **Step 2: 确认 `udbx-copilot/` 当前被根仓库忽略**
 
 Run:
 
@@ -59,7 +59,7 @@ git check-ignore -v udbx-copilot udbx-copilot/README.md udbx-copilot/src/cli.ts 
 
 Expected: 每一行都命中 `.gitignore:31:udbx-copilot/`。
 
-- [ ] **Step 3: 创建迁移前备份**
+- [x] **Step 3: 创建迁移前备份**
 
 Run:
 
@@ -77,7 +77,7 @@ ls -lh /tmp/udbx-copilot-pre-migration.tar.gz
 
 Expected: `/tmp/udbx-copilot-pre-migration.tar.gz` 存在，且归档不包含依赖目录和构建产物。
 
-- [ ] **Step 4: 列出待纳入独立仓库的文件**
+- [x] **Step 4: 列出待纳入独立仓库的文件**
 
 Run:
 
@@ -97,7 +97,7 @@ Expected: 输出只包含 `.gitignore`、`README.md`、`fixtures/`、`package.js
 - Modify: `udbx-copilot/tests/cli.spec.ts`
 - Test: `udbx-copilot/tests/cli.spec.ts`
 
-- [ ] **Step 1: 写入测试夹具生成器**
+- [x] **Step 1: 写入测试夹具生成器**
 
 Create `udbx-copilot/tests/support/create-test-udbx.ts`:
 
@@ -165,7 +165,7 @@ export async function createCopilotTestUdbx(dir: string): Promise<string> {
 }
 ```
 
-- [ ] **Step 2: 替换绝对路径测试常量**
+- [x] **Step 2: 替换绝对路径测试常量**
 
 Modify `udbx-copilot/tests/cli.spec.ts`:
 
@@ -190,7 +190,7 @@ async function createTestFile(): Promise<string> {
 
 Then replace every use of `HENAN_FILE` with `await createTestFile()` inside the test body.
 
-- [ ] **Step 3: Replace the unsupported sample test with a portable corrupt-file test**
+- [x] **Step 3: Replace the unsupported sample test with a portable corrupt-file test**
 
 Replace the final unsupported dataset test in `udbx-copilot/tests/cli.spec.ts` with:
 
@@ -206,7 +206,7 @@ Replace the final unsupported dataset test in `udbx-copilot/tests/cli.spec.ts` w
   });
 ```
 
-- [ ] **Step 4: Run the focused CLI tests**
+- [x] **Step 4: Run the focused CLI tests**
 
 Run:
 
@@ -217,7 +217,7 @@ npm test -- tests/cli.spec.ts
 
 Expected: all `tests/cli.spec.ts` tests pass without reading `/Users/zhangyuting/github/udbx4x/data/henan.udbx` or `SampleData.udbx`.
 
-- [ ] **Step 5: Run the full local gate**
+- [x] **Step 5: Run the full local gate**
 
 Run:
 
@@ -240,7 +240,7 @@ Expected: all three commands exit `0`.
 - Modify: `udbx-copilot/README.md`
 - Test: `udbx-copilot/package.json`
 
-- [ ] **Step 1: Add `AGENTS.md`**
+- [x] **Step 1: Add `AGENTS.md`**
 
 Create `udbx-copilot/AGENTS.md`:
 
@@ -274,7 +274,7 @@ npm run build
 ```
 ```
 
-- [ ] **Step 2: Add GitHub Actions CI**
+- [x] **Step 2: Add GitHub Actions CI**
 
 Create `udbx-copilot/.github/workflows/ci.yml`:
 
@@ -302,11 +302,11 @@ jobs:
       - run: npm run build
 ```
 
-- [ ] **Step 3: Add license**
+- [x] **Step 3: Add license**
 
 Create `udbx-copilot/LICENSE` with the same license text used by the `udbx4x` organization. If no organization license has been selected at execution time, use MIT for this initial repository and record that choice in the first commit message body.
 
-- [ ] **Step 4: Update `package.json` repository metadata**
+- [x] **Step 4: Update `package.json` repository metadata**
 
 Modify `udbx-copilot/package.json`:
 
@@ -358,7 +358,7 @@ Modify `udbx-copilot/package.json`:
 
 Keep `"private": true` and `udbx4ts: "file:../udbx4ts"` for the first repository migration. Change `udbx4ts` to an npm semver dependency only in the later npm publish readiness task.
 
-- [ ] **Step 5: Update README repository section**
+- [x] **Step 5: Update README repository section**
 
 Add this section to `udbx-copilot/README.md`:
 
@@ -376,7 +376,7 @@ During local workspace development it may live next to `../udbx4ts` and use:
 Before npm publication, replace that local file dependency with a released `udbx4ts` version range and run the full release gate.
 ```
 
-- [ ] **Step 6: Run metadata gate**
+- [x] **Step 6: Run metadata gate**
 
 Run:
 
@@ -396,7 +396,7 @@ Expected: all three commands exit `0`.
 - Create remote: `https://github.com/udbx4x/udbx-copilot.git`
 - Commit: `feat: initialize udbx-copilot repository`
 
-- [ ] **Step 1: Remove generated outputs before first commit**
+- [x] **Step 1: Remove generated outputs before first commit**
 
 Run:
 
@@ -408,7 +408,7 @@ rm -rf node_modules
 
 Expected: `dist/`, `.tsup/`, `coverage/`, and `node_modules/` are absent.
 
-- [ ] **Step 2: Initialize Git repository**
+- [x] **Step 2: Initialize Git repository**
 
 Run:
 
@@ -420,7 +420,7 @@ git status --short --ignored
 
 Expected: source files are untracked; ignored output directories are not present.
 
-- [ ] **Step 3: Stage only source, config, docs, fixture and tests**
+- [x] **Step 3: Stage only source, config, docs, fixture and tests**
 
 Run:
 
@@ -444,7 +444,7 @@ git status --short
 
 Expected: staged files do not include `dist/`, `.tsup/`, `coverage/` or `node_modules/`.
 
-- [ ] **Step 4: Commit initial repository**
+- [x] **Step 4: Commit initial repository**
 
 Run:
 
@@ -455,7 +455,7 @@ git commit -m "feat: initialize udbx-copilot repository"
 
 Expected: initial commit succeeds.
 
-- [ ] **Step 5: Create GitHub repository and push**
+- [x] **Step 5: Create GitHub repository and push**
 
 Run:
 
@@ -466,7 +466,7 @@ gh repo create udbx4x/udbx-copilot --public --source=. --remote=origin --push
 
 Expected: remote repository exists at `https://github.com/udbx4x/udbx-copilot`, and local `main` tracks `origin/main`.
 
-- [ ] **Step 6: Verify independent repository state**
+- [x] **Step 6: Verify independent repository state**
 
 Run:
 
@@ -493,7 +493,7 @@ and `origin` points to `https://github.com/udbx4x/udbx-copilot.git`.
 - Modify: `/Users/zhangyuting/github/udbx4x/docs/superpowers/plans/2026-07-02-tool-ecosystem-m5-plan.md`
 - Commit: `docs: record udbx-copilot repository migration`
 
-- [ ] **Step 1: Keep root ignoring the nested repository**
+- [x] **Step 1: Keep root ignoring the nested repository**
 
 Verify `/Users/zhangyuting/github/udbx4x/.gitignore` still contains:
 
@@ -506,7 +506,7 @@ udbx-copilot/dist/
 
 Do not remove `udbx-copilot/`; the directory is now a nested independent repository.
 
-- [ ] **Step 2: Update tool backlog**
+- [x] **Step 2: Update tool backlog**
 
 In `/Users/zhangyuting/github/udbx4x/docs/architecture/tool-backlog.md`, update the `udbx-copilot` section with:
 
@@ -514,7 +514,7 @@ In `/Users/zhangyuting/github/udbx4x/docs/architecture/tool-backlog.md`, update 
 仓库状态：`udbx-copilot` 已作为独立仓库 `https://github.com/udbx4x/udbx-copilot` 管理。根 `udbx4x` 仓库只维护工具生态边界和路线图，不直接跟踪 CLI 源码。
 ```
 
-- [ ] **Step 3: Update local development guide**
+- [x] **Step 3: Update local development guide**
 
 In `/Users/zhangyuting/github/udbx4x/docs/guides/local-development.md`, update the `udbx-copilot` subsection with:
 
@@ -522,7 +522,7 @@ In `/Users/zhangyuting/github/udbx4x/docs/guides/local-development.md`, update t
 `udbx-copilot` 是嵌套在工作区内的独立 Git 仓库。进入该目录后，Git 状态、提交和推送都在 `github.com/udbx4x/udbx-copilot` 仓库内完成；根仓库继续忽略 `udbx-copilot/`。
 ```
 
-- [ ] **Step 4: Close the M5 copilot versioning blocker**
+- [x] **Step 4: Close the M5 copilot versioning blocker**
 
 In `/Users/zhangyuting/github/udbx4x/docs/superpowers/plans/2026-07-02-tool-ecosystem-m5-plan.md`, append under Task 3 execution record:
 
@@ -530,7 +530,7 @@ In `/Users/zhangyuting/github/udbx4x/docs/superpowers/plans/2026-07-02-tool-ecos
 - 版本化阻塞已解除：`udbx-copilot` 已初始化为独立仓库 `https://github.com/udbx4x/udbx-copilot`，根仓库继续只记录工具生态边界和计划。
 ```
 
-- [ ] **Step 5: Verify root diff**
+- [x] **Step 5: Verify root diff**
 
 Run:
 
@@ -542,7 +542,7 @@ git diff --stat
 
 Expected: root diff only includes `.gitignore` if comments changed, `docs/architecture/tool-backlog.md`, `docs/guides/local-development.md`, and `docs/superpowers/plans/2026-07-02-tool-ecosystem-m5-plan.md`.
 
-- [ ] **Step 6: Commit and push root documentation**
+- [x] **Step 6: Commit and push root documentation**
 
 Run:
 
@@ -561,7 +561,7 @@ Expected: root `main` is clean and pushed.
 - Read: `/Users/zhangyuting/github/udbx4x`
 - Read: `/Users/zhangyuting/github/udbx4x/udbx-copilot`
 
-- [ ] **Step 1: Verify nested repository behavior**
+- [x] **Step 1: Verify nested repository behavior**
 
 Run:
 
@@ -580,7 +580,7 @@ Expected:
 
 The first line is root `udbx4x`; the second line is nested `udbx-copilot`.
 
-- [ ] **Step 2: Verify CI-equivalent local gate after clean install**
+- [x] **Step 2: Verify CI-equivalent local gate after clean install**
 
 Run:
 
@@ -594,7 +594,7 @@ npm run build
 
 Expected: all commands exit `0`.
 
-- [ ] **Step 3: Verify no generated files are tracked**
+- [x] **Step 3: Verify no generated files are tracked**
 
 Run:
 
@@ -605,7 +605,7 @@ git ls-files dist node_modules .tsup coverage
 
 Expected: no output.
 
-- [ ] **Step 4: Verify GitHub remote is readable**
+- [x] **Step 4: Verify GitHub remote is readable**
 
 Run:
 
@@ -622,6 +622,16 @@ Expected JSON includes:
   "url": "https://github.com/udbx4x/udbx-copilot"
 }
 ```
+
+
+## Execution Record
+
+- 2026-07-05: 已创建迁移前备份 `/tmp/udbx-copilot-pre-migration.tar.gz`。
+- 2026-07-05: 已将 `udbx-copilot` 初始化为独立 Git 仓库并推送到 `https://github.com/udbx4x/udbx-copilot`。
+- 2026-07-05: 已将测试从本机绝对路径样本改为测试内生成临时 UDBX 文件。实际实现使用 `udbx4ts` 公开 `UdbxDataSource` API 和测试内 `node:sqlite` 驱动，避免依赖 `udbx4ts/electron` 当前创建文件路径上的 `better-sqlite3` 非查询语句问题。
+- 2026-07-05: 已切换为发布版 `udbx4ts` npm 依赖，使独立仓库 CI 可自行安装。
+- 2026-07-05: 已更新根仓库工具 backlog、本地开发指南和 M5 计划，明确根仓库只记录边界，源码由独立仓库管理。
+- 2026-07-05: GitHub Actions `CI` 已在 `udbx4x/udbx-copilot` `main` push 上通过。
 
 ## Self-Review
 
