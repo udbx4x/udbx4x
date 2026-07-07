@@ -5,6 +5,7 @@
 .claude-plugin/
 .codex/
 .gstack/
+.worktrees/
 .vscode/
 labels/
 sessions/
