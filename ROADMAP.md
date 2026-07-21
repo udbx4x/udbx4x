@@ -85,10 +85,20 @@ UDBX4X 提供用于读取、写入、校验和检查 UDBX 空间数据库文件�
 必要工作：
 
 - 对齐 `udbx4go-viewer` 文档与实际 Wails 实现。
+- `udbx4go-viewer` 的 Point/Line/Region 与 Z 类型视口空间查询实现和非 GUI 自动门禁已完成；Go SDK 已实现并测试，Java/TypeScript 当前只有 reference-only 契约。
+- macOS 解锁后完成真实打包三场景各十轮、并发 1/2/3 候选、最终并发独立重跑和人工六项；在此之前状态为“实现完成，打包运行验收待解锁”，最终并发保持 1。
 - 稳定 `udbx-copilot` 作为 SDK 消费者的定位。
 - 定义 validator 和 converter 的边界。
 
 退出条件：工具依赖 SDK，不重复实现二进制解析逻辑。
+
+视口空间查询状态依据：[设计](./docs/superpowers/specs/2026-07-16-udbx-viewer-viewport-spatial-query-design.md)、[包络缓存 PoC 报告](./docs/superpowers/reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)、[打包运行阻塞验收报告](./docs/superpowers/reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。打包成功和自动门禁通过不等于完整运行验收。
+
+后续工作：
+
+- Text/CAD 视口查询。
+- 坐标参考系识别与投影转换。
+- `Intersects`、`Contains`、`Within` 等精确拓扑谓词。
 
 ## 兼容策略
 

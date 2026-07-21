@@ -4,7 +4,7 @@
 
 状态含义：
 
-- ✅ 已实现或已定义。
+- ✅ 已实现或已定义；运行时是否已测试以单元格和说明列为准。
 - ⚠️ 部分实现、存在已知缺口或需要进一步验证。
 - ❌ 尚未实现。
 - N/A 不适用。
@@ -18,6 +18,7 @@
 | `DatasetKind` | ✅ | ✅ | ✅ | ✅ | `tabular`、2D/3D 矢量、`text`、`cad` 的最小规范值已三端对齐 |
 | `FieldType` 14 种 | ✅ | ✅ | ✅ | ✅ | 需持续同步 |
 | 错误分类 | ✅ | ✅ | ✅ | ✅ | Go 报告显示错误体系完整 |
+| 视口空间查询公共契约 | ✅ defined/tested | ⚠️ reference-only | ⚠️ reference-only | ✅ implemented/tested（SDK/自动） | JSON Schema、TypeScript 与 Java 参考类型已对齐；Java/TypeScript SDK 运行时未实现；Go 已实现闭区间 MBR、`hasMore`、required ID、三种策略和六种原因码，macOS packaged runtime 验收待解锁 |
 | 合规夹具 | ✅ | N/A | N/A | N/A | 已包含 Golden GAIA Bytes、Golden GeoText Bytes、`compliance.udbx`、manifest、三端 roundtrip 夹具和首批 T3 source-derived 夹具 |
 | 跨语言 roundtrip | ✅ | ✅ | ✅ | ✅ | Java、TypeScript、Go 三端已接入同一合规矩阵；M4 六个有向读写组合已在 `udbx4spec/compliance/roundtrip-matrix.md` 明确记录 |
 
@@ -67,6 +68,7 @@
 | 列出数据集 | ✅ | ✅ | ✅ | `listDatasets` / `ListDatasets` |
 | 获取数据集 | ✅ | ✅ | ✅ | `getDataset` / `GetDataset` |
 | 分页查询 | ✅ | ✅ | ✅ | 通过 QueryOptions 或等价结构 |
+| 视口空间查询 | ⚠️ reference-only | ⚠️ reference-only | ✅ implemented/tested（SDK/自动） | Go 覆盖 Point/Line/Region 与 Z 类型；Text/CAD、投影转换和精确拓扑谓词后续实现；packaged runtime pending |
 | 流式读取 | ✅ | ✅ | ⚠️ | Go 可考虑 iterator/channel 风格 |
 | `count()` | ✅ | ✅ | ✅ | Go 由 BaseDataset 提供 |
 | `insert()` | ✅ | ✅ | ✅ | 2D/3D 矢量、tabular、Text / GeoText 最小基线和 CAD 最小 GeoHeader 均已接入 |
@@ -92,7 +94,7 @@
 | 工具 | 依赖 SDK | 状态 | 说明 |
 |---|---|---|---|
 | `udbx-copilot` | `udbx4ts` | ⚠️ | 已迁移为独立仓库；本地 heuristic planner、远程 planner 缺 key 失败、inspect-first fallback、summary cache 和 CI 已验证；后续重点是更多真实问答任务和发布节奏 |
-| `udbx4go-viewer` | `udbx4go` | ⚠️ | Wails + React 实现存在，后端真实样本打开、数据集列表、分页和错误状态已验证；前端自动化测试仍缺 |
+| `udbx4go-viewer` | `udbx4go` | ⚠️ 实现完成，打包运行验收待解锁 | Wails + React 视口查询、稳定 `moveend`、多图层协调、选择联动和自动测试已完成；真实打包三场景十轮、并发 1/2/3、最终重跑和人工六项因 macOS 锁屏仍为 `BLOCKED`，最终并发保持 1；见 [PoC 报告](../superpowers/reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)和[验收报告](../superpowers/reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md) |
 | validator | `udbx4go` | ⚠️ | v1 只读 CLI 已实现 JSON/Markdown 报告、exit code、真实样本 smoke test 和 SDK 依赖边界；后续补更多检查项和发布门禁 |
 | converter | `udbx4go` | ⚠️ | v1 inventory JSON 只读导出已实现；CSV、GeoJSON / JSON Lines 后续扩展 |
 
@@ -102,6 +104,7 @@
 2. `udbx4spec` 合规夹具分层和 manifest 校验已标准化，首批 T3 `stable` source-derived 夹具已接入；仍需按 T3 准入规则扩展更多真实样本、异常样本与复杂文本/CAD 几何夹具。
 3. `SmDatasetType=4/203/204/205` 已按白皮书和 `SampleData.udbx` 形成支持边界决策，见 [数据集类型支持边界决策](./dataset-type-boundary-decisions.md)。
 4. M4 最小跨语言一致性已完成；新增复杂 Text/CAD、Network、Model 或新 T3 stable 夹具时必须同步扩展 roundtrip 矩阵。
-5. `udbx4go-viewer` 后端真实样本验证已补齐，下一缺口是前端自动化 UI 测试。
+5. `udbx4go-viewer` 视口查询实现与非 GUI 自动门禁已完成；下一门禁是解锁后完成 packaged runtime 三场景、并发候选、最终重跑和人工六项，不能用自动测试或打包成功替代。
 6. `udbx-copilot` 已明确无 LLM 或远程 planner 不可用时的降级行为，并已作为独立仓库运行 CI；下一缺口是发布节奏和更多真实售前任务验证。
 7. validator / converter 已进入最小 Go CLI 实现阶段；后续扩展检查项和导出格式时仍不得复制 SDK 底层解析逻辑。
+8. 视口空间查询下一阶段是 Text/CAD 支持、坐标投影转换和精确拓扑谓词；跨语言运行时扩展时 Java/TypeScript 必须从 reference-only 转为独立实现和测试状态。
