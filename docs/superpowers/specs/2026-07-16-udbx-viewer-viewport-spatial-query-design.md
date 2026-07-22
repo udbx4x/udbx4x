@@ -2,9 +2,9 @@
 
 日期：2026-07-16
 
-状态：实现与非 GUI 自动门禁已完成；macOS 打包运行验收待解锁
+状态：已实现并完成 macOS packaged 自动验收
 
-状态依据：Go 包络缓存 PoC 见 [PoC 报告](../reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)；打包运行与人工验收状态见 [验收报告](../reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。截至 2026-07-18，首轮真实验收已经完成，但代码评审发现 SDK 契约和 packaged benchmark 真实性缺口，状态重新标记为“修复中”；旧报告不得作为修复后完整验收结论。
+状态依据：Go 包络缓存 PoC 见 [PoC 报告](../reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)；打包运行与人工验收证据分类见 [验收报告](../reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。2026-07-20 评审修复后的 universal app 已完成三场景各 cold 5 + warm 5 共 30 轮重跑，确定性陈旧结果、`rendercomplete`、canvas 非空像素和 pending 清空门禁全部通过；人工交互第 1 至 4 项沿用 2026-07-18 同机同样本证据，不记作最终构建逐项重跑。
 
 ## 1. 背景
 
@@ -404,14 +404,15 @@ Viewer DTO 的预览策略为 `rtree | envelope_cache | bounded_sample`。其中
 
 ### 15.6 当前验收状态
 
-截至 2026-07-18 代码评审后：
+截至 2026-07-21 最终合并后：
 
-- SDK、Viewer Go、React/OpenLayers、真实样本自动测试、race、前端构建、规范契约和 JSON 校验已完成过一轮。
-- macOS `.app` production universal 构建、真实并发 1/2/3 候选、最终 30 轮和人工交互已完成，最终并发为 1。
-- 评审发现 SDK `bounded_sample` 与严格视口契约冲突，以及 packaged benchmark 未确定性制造陈旧结果、未验证画布像素。验收状态重新标记为“修复中”，原性能数据保留为历史证据，不作为修复后最终结论。
+- SDK、Viewer Go、React/OpenLayers、真实样本自动测试、race、前端构建、规范契约和 JSON 校验全部通过；前端为 `215/215`，规范契约为 `22/22`。
+- SDK `bounded_sample` 契约冲突已修正为 Viewer 私有降级；packaged benchmark 已确定性制造陈旧结果并验证 canvas 非空像素。
+- macOS `.app` production universal 构建完成三场景各 cold 5 + warm 5 共 30 轮最终重跑，全部 `status=passed`，最终并发为 1。
 - 人工验收第 1 至 4 项为真实 GUI 操作；第 5 项为自动化故障注入；第 6 项为真实文件切换加自动化生命周期验证。长期文档必须准确区分证据类型。
+- 规范 PR `udbx4spec#6` 和实现 PR `udbx4go#2` 已按依赖顺序合并，Go `main` 合并后 CI 成功。
 
-修复后必须重新运行受影响的 SDK、Viewer、前端和 benchmark 测试，并使用同一新构建重跑 packaged benchmark。不得用旧报告、mock fixture、自动测试或打包成功替代新的真实运行证据。
+最终结论以验收报告记录的新构建、原始结果目录和应用 SHA256 为准；后续发布候选仍需执行可追溯人工 smoke test，不得把自动证据改写为人工证据。
 
 ## 16. 实施边界与顺序
 
@@ -424,7 +425,7 @@ Viewer DTO 的预览策略为 `rtree | envelope_cache | bounded_sample`。其中
 3. `udbx4go` 数据集范围、能力探测和双路径查询；预算不足返回稳定错误。
 4. Viewer Go DTO、预算错误到有界预览的降级与错误状态。
 5. React 查询协调器和 OpenLayers `moveend` 集成。
-6. 真实样本自动门禁与打包验收编排已实现；真实打包运行和人工验收待 macOS 解锁。
+6. 真实样本自动门禁、打包验收编排和最终 packaged 重跑已完成；人工证据按验收报告分类保留，发布候选另执行人工 smoke test。
 
 每一阶段必须先有失败测试，再实现最小能力。PoC 结论应先回写本设计或性能报告，再固定默认预算。
 
