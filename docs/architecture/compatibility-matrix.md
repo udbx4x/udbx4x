@@ -94,7 +94,7 @@
 | 工具 | 依赖 SDK | 状态 | 说明 |
 |---|---|---|---|
 | `udbx-copilot` | `udbx4ts` | ⚠️ | 已迁移为独立仓库；本地 heuristic planner、远程 planner 缺 key 失败、inspect-first fallback、summary cache 和 CI 已验证；后续重点是更多真实问答任务和发布节奏 |
-| `udbx4go-viewer` | `udbx4go` | ✅ 视口查询已实现并完成 packaged 验收 | Wails + React 视口查询、稳定 `moveend`、多图层协调、选择联动和自动测试已完成；并发候选校准后最终并发为 1，universal app 三场景各 cold 5 + warm 5 共 30 轮通过，陈旧结果、白屏和 pending 门禁逐轮通过；人工交互证据沿用范围见 [验收报告](../superpowers/reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md) |
+| `udbx4go-viewer` | `udbx4go` | ✅ 视口查询已实现并完成 packaged 验收 | Wails + React 视口查询、稳定 `moveend`、多图层协调、选择联动和自动测试已完成；并发候选校准后最终并发为 1，universal app 三场景各 cold 5 + warm 5 共 30 轮通过，陈旧结果、白屏和 pending 门禁逐轮通过；当前 packaged app 的人工 Smoke Test 见 [验收报告](../superpowers/reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md) |
 | validator | `udbx4go` | ⚠️ | v1 只读 CLI 已实现 JSON/Markdown 报告、exit code、真实样本 smoke test 和 SDK 依赖边界；后续补更多检查项和发布门禁 |
 | converter | `udbx4go` | ⚠️ | v1 inventory JSON 只读导出已实现；CSV、GeoJSON / JSON Lines 后续扩展 |
 

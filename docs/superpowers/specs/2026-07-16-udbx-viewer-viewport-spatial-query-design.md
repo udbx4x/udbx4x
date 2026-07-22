@@ -2,9 +2,9 @@
 
 日期：2026-07-16
 
-状态：已实现并完成 macOS packaged 自动验收
+状态：已实现并完成 macOS packaged 验收
 
-状态依据：Go 包络缓存 PoC 见 [PoC 报告](../reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)；打包运行与人工验收证据分类见 [验收报告](../reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。2026-07-20 评审修复后的 universal app 已完成三场景各 cold 5 + warm 5 共 30 轮重跑，确定性陈旧结果、`rendercomplete`、canvas 非空像素和 pending 清空门禁全部通过；人工交互第 1 至 4 项沿用 2026-07-18 同机同样本证据，不记作最终构建逐项重跑。
+状态依据：Go 包络缓存 PoC 见 [PoC 报告](../reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)；打包运行与人工验收证据分类见 [验收报告](../reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。2026-07-20 评审修复后的 universal app 已完成三场景各 cold 5 + warm 5 共 30 轮重跑，确定性陈旧结果、`rendercomplete`、canvas 非空像素和 pending 清空门禁全部通过；2026-07-22 已对同一 packaged app 完成人工 Smoke Test，覆盖 `weibo` 视口更新、县级行政区划面选择定位、`SampleData.udbx` 多图层操作和快速缩放。
 
 ## 1. 背景
 
