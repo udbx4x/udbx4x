@@ -1161,7 +1161,7 @@ Expected: 新指标字段缺失导致失败。
 
 最终值写入一个前端策略常量并重跑十轮，不能把临时候选构建作为最终报告。
 
-- [ ] **Step 5：构建、安装并执行最终验收**
+- [x] **Step 5：构建、安装并执行最终验收**
 
 ```bash
 cd /Users/zhangyuting/github/udbx4x/udbx4go/.worktrees/codex-viewer-viewport-spatial-query
@@ -1173,9 +1173,9 @@ Expected: 最终报告记录 commit、macOS、CPU、内存、样本 SHA256、应
 
 2026-07-20 验收状态：Git `18633217b781078ad88362c97630d3b1cf5c4f55` 的 x86_64 + arm64 universal app 已完成三场景各 cold 5 + warm 5，共 30 轮；全部 `status=passed`，上述四项严格门禁逐轮通过，summary 全部 gates 为 `true`。可执行文件 SHA256 为 `888ac79586f54d6788ba7a1395afa31fbdf7098f8bdcc24f9131ca39d15eed2b`。旧报告因没有确定性 stale probe 和 canvas 像素检查，仅作为历史性能与交互证据。
 
-- [ ] **Step 6：按来源记录打包应用交互与生命周期证据**
+- [x] **Step 6：按来源记录打包应用交互与生命周期证据**
 
-证据不得统称为“人工六项均完成”。第 1-4 项是同机同样本人工交互；第 5 项是自动化故障注入；第 6 项是真实文件切换加自动化生命周期。若沿用较早构建上的人工操作，必须标明日期和适用边界，并由当前构建的自动 stale/canvas 门禁补充证明对应硬指标。
+证据不得统称为“人工六项均完成”。第 1-4 项是同机同样本人工交互；第 5 项是自动化故障注入；第 6 项是真实文件切换加自动化生命周期。2026-07-22 已在最终 packaged app 上重新执行第 1-4 项和真实 `henan.udbx -> SampleData.udbx` 切换；自动 stale/canvas 门禁仍独立记录，不被改写为人工证据。
 
 1. 人工：`henan.udbx/weibo` 平移缩放只加载当前范围，放大后截断提示消失。
 2. 人工：县级行政区划全数据集 164 条；第二页 `SmID 101 / 商水县` 能按面范围定位并高亮，当前自动视口结果可少于全量对象数。
@@ -1186,7 +1186,7 @@ Expected: 最终报告记录 commit、macOS、CPU、内存、样本 SHA256、应
 
 人工结果与自动报告写入同一验收文档，失败项必须含复现步骤和日志，不写“基本通过”。
 
-- [ ] **Step 7：验证和提交**
+- [x] **Step 7：验证和提交**
 
 ```bash
 cd /Users/zhangyuting/github/udbx4x/udbx4go/.worktrees/codex-viewer-viewport-spatial-query
@@ -1280,18 +1280,18 @@ git commit -m "docs: complete viewport spatial query roadmap"
 
 ## 最终验收清单
 
-- [ ] `udbx4spec` 的 TypeScript、JSON Schema、Java 参考类型使用完全相同的字段、两种 SDK 成功策略和原因码；`SpatialQueryResult` 不含降级字段。
-- [ ] Point、Line、Region 和 Z 类型按稳定视口查询；Text/CAD 保持有界预览。
-- [ ] `henan.udbx/weibo` 走真实 RTree，不把 469,308 条完整几何发送到前端。
-- [ ] 无索引数据集只在时间和内存预算允许时构建完整包络缓存，残缺缓存永不查询。
-- [ ] 没有固定 50,000 或其他对象数准入阈值。
-- [ ] `features` 和 `hasMore` 严格遵守视口集合与 required IDs 的规范语义。
-- [ ] 每图层最多一个执行中请求和一个最新 pending，全局并发为打包 PoC 的较小合格值。
-- [ ] 查询中和失败时旧 Source 保留，成功后原子替换。
-- [ ] 隐藏、移除、文件切换和旧版本结果不会更新地图。
-- [ ] 表格选择视口外点、线、面按真实对象 BBox 定位并高亮。
-- [ ] 源 UDBX 文件无写入、无持久索引和无 TEMP RTree。
-- [ ] Go 全量/race、前端 Vitest/build、规范契约、真实样本、PoC 和打包应用验收全部通过；packaged 30 轮逐轮观察到陈旧结果丢弃、无陈旧应用、无 canvas 白屏且 pending 清空。
+- [x] `udbx4spec` 的 TypeScript、JSON Schema、Java 参考类型使用完全相同的字段、两种 SDK 成功策略和原因码；`SpatialQueryResult` 不含降级字段。
+- [x] Point、Line、Region 和 Z 类型按稳定视口查询；Text/CAD 保持有界预览。
+- [x] `henan.udbx/weibo` 走真实 RTree，不把 469,308 条完整几何发送到前端。
+- [x] 无索引数据集只在时间和内存预算允许时构建完整包络缓存，残缺缓存永不查询。
+- [x] 没有固定 50,000 或其他对象数准入阈值。
+- [x] `features` 和 `hasMore` 严格遵守视口集合与 required IDs 的规范语义。
+- [x] 每图层最多一个执行中请求和一个最新 pending，全局并发为打包 PoC 的较小合格值。
+- [x] 查询中和失败时旧 Source 保留，成功后原子替换。
+- [x] 隐藏、移除、文件切换和旧版本结果不会更新地图。
+- [x] 表格选择视口外点、线、面按真实对象 BBox 定位并高亮。
+- [x] 源 UDBX 文件无写入、无持久索引和无 TEMP RTree。
+- [x] Go 全量/race、前端 Vitest/build、规范契约、真实样本、PoC 和打包应用验收全部通过；packaged 30 轮逐轮观察到陈旧结果丢弃、无陈旧应用、无 canvas 白屏且 pending 清空。
 
 ## 回滚边界
 

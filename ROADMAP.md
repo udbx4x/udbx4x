@@ -86,13 +86,13 @@ UDBX4X 提供用于读取、写入、校验和检查 UDBX 空间数据库文件�
 
 - 对齐 `udbx4go-viewer` 文档与实际 Wails 实现。
 - `udbx4go-viewer` 的 Point/Line/Region 与 Z 类型视口空间查询实现和非 GUI 自动门禁已完成；Go SDK 已实现并测试，Java/TypeScript 当前只有 reference-only 契约。
-- macOS packaged 验收已完成：并发 1/2/3 候选校准后保持最终并发 1，最终 universal 构建完成三场景各 cold 5 + warm 5 共 30 轮独立重跑，确定性陈旧结果和 canvas 非空像素门禁全部通过。人工交互第 1 至 4 项沿用 2026-07-18 同机同样本证据，不记作最终构建逐项重跑。
+- macOS packaged 验收已完成：并发 1/2/3 候选校准后保持最终并发 1，最终 universal 构建完成三场景各 cold 5 + warm 5 共 30 轮独立重跑，确定性陈旧结果和 canvas 非空像素门禁全部通过。2026-07-22 已对同一 packaged app 完成 `weibo`、县级行政区划选择定位、`SampleData.udbx` 多图层显隐/移除和快速缩放的人工 Smoke Test。
 - 稳定 `udbx-copilot` 作为 SDK 消费者的定位。
 - 定义 validator 和 converter 的边界。
 
 退出条件：工具依赖 SDK，不重复实现二进制解析逻辑。
 
-视口空间查询状态依据：[设计](./docs/superpowers/specs/2026-07-16-udbx-viewer-viewport-spatial-query-design.md)、[包络缓存 PoC 报告](./docs/superpowers/reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)、[macOS packaged 验收报告](./docs/superpowers/reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。报告必须继续区分最终构建自动门禁、沿用人工交互和组合生命周期证据，不能把自动结果改写为未执行的人工回归。
+视口空间查询状态依据：[设计](./docs/superpowers/specs/2026-07-16-udbx-viewer-viewport-spatial-query-design.md)、[包络缓存 PoC 报告](./docs/superpowers/reports/2026-07-16-udbx-viewer-envelope-cache-poc.md)、[macOS packaged 验收报告](./docs/superpowers/reports/2026-07-16-udbx-viewer-viewport-spatial-query-acceptance.md)。报告必须继续区分最终构建自动门禁、当前 packaged app 人工 Smoke Test 和组合生命周期证据，不能把自动结果改写为人工回归。
 
 后续工作：
 
